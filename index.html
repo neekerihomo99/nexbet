@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXBET | Club</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #070b08;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 75px;
+  background: #0b130e;
+  border-bottom: 1px solid #24452d;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.logo span {
+  color: #26ed68;
+}
+
+.wallet {
+  display: flex;
+  gap: 18px;
+}
+
+.lock {
+  padding: 10px 15px;
+  background: #14251a;
+  border: 1px solid #315c3c;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.world { color: #e8c65c; }
+.diamond { color: #d7efff; }
+.blue { color: #429aff; }
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 75px);
+}
+
+aside {
+  width: 215px;
+  background: #0b120d;
+  border-right: 1px solid #203c28;
+  padding: 25px 15px;
+}
+
+nav a {
+  display: block;
+  padding: 15px;
+  margin-bottom: 8px;
+  color: #b6c4b9;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  background: #123b20;
+  color: #42f47d;
+}
+
+main {
+  flex: 1;
+  padding: 25px;
+  min-width: 0;
+}
+
+.hero {
+  min-height: 290px;
+  padding: 45px;
+  border: 1px solid #27743e;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 80% 50%, #15542b, transparent 40%),
+    linear-gradient(120deg, #09130c, #102719);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 5vw, 65px);
+  margin: 15px 0;
+}
+
+.green {
+  color: #31ed70;
+}
+
+.hero p {
+  color: #a9b8ad;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: #2be86b;
+  color: #061009;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.crown {
+  font-size: 100px;
+  color: #d9b955;
+  text-shadow: 0 0 35px #d9b95566;
+}
+
+.section {
+  margin-top: 35px;
+}
+
+.section h2 {
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.game {
+  background: #101b13;
+  border: 1px solid #285435;
+  border-radius: 12px;
+  overflow: hidden;
+  padding-bottom: 18px;
+}
+
+.game-art {
+  height: 130px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  background: linear-gradient(135deg, #173e24, #09140c);
+}
+
+.game h3, .game p {
+  margin: 12px 15px;
+}
+
+.game p {
+  color: #91a096;
+  font-size: 13px;
+}
+
+.game button {
+  margin: 5px 15px;
+}
+
+.game button, .btn {
+  transition: .2s;
+}
+
+.game button:hover, .btn:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.profile {
+  background: #101a13;
+  border: 1px solid #294c32;
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.profile p {
+  margin-top: 12px;
+  color: #aab8ad;
+}
+
+footer {
+  text-align: center;
+  color: #66776a;
+  padding: 30px;
+  font-size: 12px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #000c;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-content {
+  background: #101b13;
+  border: 1px solid #31ed70;
+  padding: 30px;
+  border-radius: 14px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.close {
+  float: right;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@media(max-width: 750px) {
+  .layout {
+    display: block;
+  }
+
+  aside {
+    width: 100%;
+    padding: 10px;
+  }
+
+  nav {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  nav a {
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .games {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  .crown {
+    font-size: 55px;
+  }
+
+  header {
+    padding: 12px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .wallet {
+    gap: 5px;
+  }
+
+  .lock {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  main {
+    padding: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEX<span>BET</span></div>
+
+  <div class="wallet">
+    <div class="lock world">🔒 <span id="wl">12</span> WL</div>
+    <div class="lock diamond">💎 <span id="dl">3</span> DL</div>
+    <div class="lock blue">🔷 <span id="bgl">1</span> BGL</div>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside>
+  <nav>
+    <a href="#home">⌂ Koti</a>
+    <a href="#games">♠ Pelit</a>
+    <a href="#collectibles">◈ Keräily</a>
+    <a href="#profile">♙ Profiili</a>
+    <a href="#leaderboard">🏆 Ranking</a>
+  </nav>
+</aside>
+
+<main>
+
+<section class="hero" id="home">
+  <div>
+    <h1>WELCOME TO<br>
+    <span class="green">NEXBET</span></h1>
+
+    <p>Your virtual gaming experience.</p>
+
+    <a href="#games" class="btn">
+      EXPLORE NOW →
+    </a>
+  </div>
+
+  <div class="crown">♛</div>
+</section>
+
+<section class="section" id="games">
+  <h2>♛ Suosituimmat pelit</h2>
+
+  <div class="games">
+
+    <div class="game">
+      <div class="game-art">⚡</div>
+      <h3>Reaction Test</h3>
+      <p>Testaa reaktionopeuttasi.</p>
+      <button class="btn" onclick="openGame('reaction')">
+        Avaa peli
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="game-art">🧠</div>
+      <h3>Memory Challenge</h3>
+      <p>Testaa muistiasi.</p>
+      <button class="btn" onclick="openGame('memory')">
+        Avaa peli
+      </button>
+    </div>
+
+    <div class="game">
+      <div class="game-art">🏆</div>
+      <h3>Trivia</h3>
+      <p>Vastaa kysymyksiin.</p>
+      <button class="btn" onclick="openGame('trivia')">
+        Avaa peli
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="collectibles">
+  <h2>◈ Virtual Lock Collection</h2>
+
+  <div class="games">
+    <div class="profile">
+      <h3 class="world">🔒 World Lock</h3>
+      <p>12 WL</p>
+    </div>
+
+    <div class="profile">
+      <h3 class="diamond">💎 Diamond Lock</h3>
+      <p>3 DL</p>
+    </div>
+
+    <div class="profile">
+      <h3 class="blue">🔷 Blue Gem Lock</h3>
+      <p>1 BGL</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="profile">
+  <h2>♙ Pelaajaprofiili</h2>
+
+  <div class="profile">
+    <h3>NexPlayer</h3>
+    <p>Taso: 1</p>
+    <p>Status: Aktiivinen</p>
+    <p>Jäsenyys: NEXBET CLUB</p>
+  </div>
+</section>
+
+<section class="section" id="leaderboard">
+  <h2>🏆 Leaderboard</h2>
+
+  <div class="profile">
+    <p>🥇 NexPlayer — 1240 XP</p>
+    <p>🥈 GreenNova — 980 XP</p>
+    <p>🥉 SkyBuilder — 760 XP</p>
+  </div>
+</section>
+
+<footer>
+  NEXBET CLUB © 2026
+  <br><br>
+  Virtuaaliset keräilymerkit eivät ole oikeaa valuuttaa.
+</footer>
+
+</main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <button class="close" onclick="closeGame()">×</button>
+    <h2 id="gameTitle">NEXBET</h2>
+    <div id="gameArea"></div>
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("modal");
+
+function openGame(type) {
+  modal.classList.remove("hidden");
+
+  const title = document.getElementById("gameTitle");
+  const area = document.getElementById("gameArea");
+
+  if(type === "reaction") {
+    title.textContent = "Reaction Test";
+
+    area.innerHTML = `
+      <p>Paina painiketta, kun se muuttuu vihreäksi.</p>
+      <br>
+      <button class="btn" id="reaction">ALOITA</button>
+      <p id="reactionResult"></p>
+    `;
+
+    let start = 0;
+    let ready = false;
+    let timer;
+
+    document.getElementById("reaction").onclick = function() {
+      const button = this;
+
+      if(!ready && button.textContent === "ALOITA") {
+        button.textContent = "ODOTA...";
+        button.disabled = true;
+
+        timer = setTimeout(() => {
+          ready = true;
+          start = performance.now();
+          button.disabled = false;
+          button.textContent = "NYT!";
+        }, 1500 + Math.random() * 2000);
+
+      } else if(ready) {
+        const time = Math.round(performance.now() - start);
+        document.getElementById("reactionResult").textContent =
+          "Reaktioaikasi: " + time + " ms";
+        button.disabled = true;
+      }
+    };
+  }
+
+  if(type === "memory") {
+    title.textContent = "Memory Challenge";
+    area.innerHTML = `
+      <p>Muista tämä numerosarja:</p>
+      <h1 style="color:#31ed70;margin:20px 0">7 - 2 - 9</h1>
+      <button class="btn" onclick="
+        document.getElementById('answer').classList.remove('hidden')
+      ">Valmis</button>
+      <div id="answer" class="hidden">
+        <p>Mikä oli numerosarja?</p>
+        <input id="memoryInput" placeholder="Kirjoita numerot">
+        <button class="btn" onclick="
+          document.getElementById('memoryResult').textContent =
+          document.getElementById('memoryInput').value === '729'
+          ? 'Oikein! Hienoa!'
+          : 'Yritä uudelleen!'
+        ">Tarkista</button>
+        <p id="memoryResult"></p>
+      </div>
+    `;
+  }
+
+  if(type === "trivia") {
+    title.textContent = "Trivia";
+
+    area.innerHTML = `
+      <p>Mikä seuraavista on Growtopiassa tunnettu lukkoesine?</p>
+      <br>
+      <button class="btn" onclick="triviaAnswer(true)">World Lock</button>
+      <button class="btn" onclick="triviaAnswer(false)">Moon Stone</button>
+      <p id="triviaResult"></p>
+    `;
+  }
+}
+
+function triviaAnswer(correct) {
+  document.getElementById("triviaResult").textContent =
+    correct ? "Oikein!" : "Väärä vastaus!";
+}
+
+function closeGame() {
+  modal.classList.add("hidden");
+}
+</script>
+
+</body>
+</html>
