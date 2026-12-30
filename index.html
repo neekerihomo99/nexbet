@@ -1,283 +1,465 @@
-```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXBET Casino</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXBET — Originals</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
-header{height:70px;background:#19191f;display:flex;align-items:center;
-justify-content:space-between;padding:0 25px;border-bottom:1px solid #30303a}
-.logo{font-size:27px;font-weight:900;color:#a879ff;letter-spacing:2px}
-nav{display:flex;gap:12px}
-button{cursor:pointer;border:0;border-radius:8px;padding:12px;font-weight:bold}
-nav button{background:#292932;color:white}
-.balance{background:#292932;padding:12px;border-radius:9px}
-.balance b{color:#55e6a5}
-main{max-width:1100px;margin:auto;padding:25px}
-.hero{background:linear-gradient(120deg,#291b45,#171722);
-border:1px solid #513778;border-radius:17px;padding:45px 30px;margin-bottom:28px}
-.hero h1{font-size:42px;margin:0 0 12px}
-.hero span{color:#b88aff}
-.hero p{color:#b8b2c7}
-.primary{background:#a879ff;color:white;padding:15px 25px}
-.section-title{display:flex;justify-content:space-between;align-items:center}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
-.game{background:#1b1b23;border:1px solid #30303a;border-radius:13px;
-padding:20px;text-align:left;color:white;transition:.2s}
-.game:hover{border-color:#a879ff;transform:translateY(-3px)}
-.emoji{font-size:38px;display:block;margin-bottom:15px}
-.game h3{margin:0 0 7px}
-.game p{color:#999;font-size:12px;margin:0}
-.panel{display:none;background:#1b1b23;padding:25px;border-radius:15px;margin-top:20px}
-.panel.active{display:block}
-#home.active{display:block}
-.controls{max-width:320px}
-input,select{width:100%;padding:13px;margin:7px 0 15px;
-background:#292932;border:1px solid #444;color:white;border-radius:7px}
-.action{background:#a879ff;color:white;width:100%;margin-top:8px}
-.back{background:#33333d;color:white;margin-bottom:20px}
-#result{color:#55e6a5;font-size:20px;text-align:center;margin:20px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:420px;margin:20px auto}
-.tile{aspect-ratio:1;background:#343441;color:white;font-size:23px}
-.tile.safe{background:#36d995}
-.tile.mine{background:#fa526a}
-#gameArea{text-align:center}
-footer{text-align:center;color:#777;padding:35px}
-@media(max-width:600px){
-header{padding:10px;height:auto;flex-wrap:wrap;gap:10px}
-nav{order:3;width:100%}
-.hero h1{font-size:30px}
-main{padding:13px}
+:root{
+ --bg:#111015;--panel:#1b1921;--panel2:#24212c;--line:#393440;
+ --text:#f7f3ff;--muted:#a9a2b3;--purple:#a23cff;--purple2:#7026d9;
+ --green:#55e6a5;--shadow:0 12px 32px #0007;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{
+ position:fixed;z-index:30;top:0;left:0;right:0;height:72px;
+ display:flex;align-items:center;gap:22px;padding:0 24px;
+ background:#19171f;border-bottom:1px solid #302c38;box-shadow:0 5px 22px #0005
+}
+.brand{display:flex;align-items:center;gap:8px;min-width:220px}
+.brand-mark{
+ font-size:29px;font-weight:1000;letter-spacing:-2px;color:#fff;
+ text-shadow:0 0 7px #b76bff,0 0 18px #922cff,2px 3px 0 #57209a;
+ transform:skew(-7deg)
+}
+.brand-diamond{font-size:21px;filter:drop-shadow(0 0 8px #ae5bff)}
+.top-spacer{flex:1}
+.wallet-pill{display:flex;align-items:center;gap:10px;padding:9px 13px;
+ background:#100f15;border:1px solid #302b39;border-radius:22px;color:white}
+.wallet-pill b{color:#fff;font-size:14px}
+.wallet-icon{color:#7ee9ff}
+.wallet-button{border:0;border-radius:22px;padding:11px 20px;color:white;font-weight:800;
+ background:linear-gradient(110deg,#8b2bdf,#bd43ff);box-shadow:0 0 18px #a23cff55}
+.top-icon{width:42px;height:42px;border:1px solid #34303b;border-radius:10px;
+ background:#24212a;color:white;font-size:19px}
+.avatar-button{font-size:20px}
+.left-rail{
+ position:fixed;z-index:20;top:72px;bottom:0;left:0;width:58px;
+ background:#1b1921;border-right:1px solid #302c38;display:flex;flex-direction:column;
+ align-items:center;padding:10px 5px;gap:7px
+}
+.rail-button{width:44px;height:44px;border:0;border-radius:10px;background:transparent;
+ color:#c7c0d0;font-size:20px;display:grid;place-items:center}
+.rail-button:hover,.rail-button.active{background:#393142;color:#fff}
+.rail-sep{width:28px;height:1px;background:#48414e;margin:3px 0}
+.page{margin-left:58px;padding:91px 30px 45px}
+.hero-strip{display:flex;gap:13px;overflow-x:auto;padding:0 2px 22px;scrollbar-width:thin}
+.category-tile{
+ flex:0 0 180px;height:62px;border:0;border-radius:9px;color:white;
+ font-size:21px;font-weight:1000;letter-spacing:.5px;text-shadow:1px 2px 2px #0008;
+ box-shadow:0 7px 15px #0005;transition:.18s
+}
+.category-tile small{display:block;font-size:11px;letter-spacing:.2px;font-weight:500;margin-top:3px}
+.category-tile:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.cat-mines{background:linear-gradient(120deg,#00a98d,#00c6a0)}
+.cat-keno{background:linear-gradient(120deg,#078fc7,#25b4ec)}
+.cat-battles{background:linear-gradient(120deg,#b51d40,#f43e57)}
+.cat-coin{background:linear-gradient(120deg,#e85a16,#ff922a)}
+.cat-limbo{background:linear-gradient(120deg,#d87912,#ff9e26)}
+.cat-wheel{background:linear-gradient(120deg,#d72a8a,#fa48b2)}
+.cat-god{background:linear-gradient(120deg,#b87900,#f5ad16)}
+.cat-up{background:linear-gradient(120deg,#6221ba,#9a42f3)}
+.cat-dice{background:linear-gradient(120deg,#1464c6,#3089f5)}
+.section-head{display:flex;align-items:center;gap:13px;margin:27px 2px 17px}
+.section-head h2{font-size:23px;margin:0;font-weight:900;letter-spacing:-.4px}
+.section-count{font-size:12px;background:#302c38;padding:4px 10px;border-radius:20px;color:#ddd}
+.section-rule{height:1px;background:#48414d;flex:1}
+.games-grid{display:grid;grid-template-columns:repeat(9,minmax(130px,1fr));gap:13px}
+.game-card{
+ min-width:0;aspect-ratio: .70;position:relative;overflow:hidden;padding:0;
+ border:1px solid #ffffff12;border-radius:11px;color:white;text-align:center;
+ box-shadow:0 8px 18px #0005;transition:transform .18s,filter .18s
+}
+.game-card:hover{transform:translateY(-5px) scale(1.015);filter:brightness(1.12)}
+.game-art{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ overflow:hidden
+}
+.game-art:before,.game-art:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.game-art:before{width:180px;height:180px;top:-65px;right:-60px;background:#ffffff20;filter:blur(2px)}
+.game-art:after{width:150px;height:150px;bottom:-75px;left:-45px;background:#09001635}
+.art-emoji{position:relative;z-index:1;font-size:clamp(48px,5vw,83px);
+ filter:drop-shadow(0 8px 7px #0007);transform:translateY(-18px)}
+.game-title{
+ position:absolute;z-index:2;bottom:25px;left:3px;right:3px;
+ font-size:clamp(17px,1.7vw,27px);line-height:1;font-weight:1000;
+ letter-spacing:-.8px;text-transform:uppercase;text-shadow:2px 3px 0 #0008,0 0 8px #0008
+}
+.game-sub{position:absolute;z-index:2;bottom:9px;left:0;right:0;font-size:10px;letter-spacing:.4px;color:#fffdbb}
+.art-crash{background:linear-gradient(145deg,#4321a0,#a34cff 55%,#29206b)}
+.art-mines{background:linear-gradient(145deg,#007c83,#14c5b0 55%,#07556c)}
+.art-limbo{background:linear-gradient(145deg,#8d2a00,#ff9e22 55%,#e45a15)}
+.art-towers{background:linear-gradient(145deg,#462078,#a02be1 55%,#58218e)}
+.art-roulette{background:linear-gradient(145deg,#760d28,#e52b50 55%,#8d1537)}
+.art-blackjack{background:linear-gradient(145deg,#172e81,#2558c9 55%,#121a50)}
+.art-baccarat{background:linear-gradient(145deg,#7a1438,#df3270 55%,#421344)}
+.art-dice{background:linear-gradient(145deg,#064caa,#268bff 55%,#162d8c)}
+.art-cases{background:linear-gradient(145deg,#5523a5,#a44cff 55%,#3c1879)}
+.art-battles{background:linear-gradient(145deg,#a10f30,#f04a51 55%,#67122d)}
+.art-cross{background:linear-gradient(145deg,#127d34,#e1a31b 55%,#286c2e)}
+.art-miner{background:linear-gradient(145deg,#6b3216,#c77b32 55%,#61301a)}
+.art-god{background:linear-gradient(145deg,#7140a8,#f0a315 55%,#5a278e)}
+.art-wheel{background:linear-gradient(145deg,#9b126e,#f23ea4 55%,#641b8d)}
+.art-upgrader{background:linear-gradient(145deg,#321080,#9047fa 55%,#27106c)}
+.art-video{background:linear-gradient(145deg,#163d9b,#3989ed 55%,#192e78)}
+.art-plinko{background:linear-gradient(145deg,#7510a8,#d43fe2 55%,#68188d)}
+.art-tower{background:linear-gradient(145deg,#1d346d,#8c50db 55%,#1d1b54)}
+.art-pump{background:linear-gradient(145deg,#086a83,#20c3c4 55%,#173b6d)}
+.art-hilo{background:linear-gradient(145deg,#184c85,#4b8be5 55%,#172b6a)}
+.art-coin{background:linear-gradient(145deg,#97500b,#ffc13c 55%,#8c3312)}
+.art-keno{background:linear-gradient(145deg,#0757a8,#29a4ed 55%,#133d87)}
+.game-badge{position:absolute;top:8px;left:8px;z-index:3;font-size:9px;font-weight:900;
+ background:#16121c99;padding:4px 6px;border-radius:5px}
+.search-row{display:flex;justify-content:flex-end;margin:6px 0 12px}
+.search-box{width:min(310px,100%);background:#201d27;border:1px solid #393440;border-radius:9px;
+ padding:11px 13px;color:white;outline:none}
+.search-box:focus{border-color:#a23cff}
+.bottom-note{text-align:center;color:#77717f;font-size:11px;padding:35px 0 5px}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:60;background:#000b;
+ align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(470px,100%);background:#211e28;border:1px solid #51435f;
+ border-radius:17px;padding:24px;box-shadow:var(--shadow)}
+.modal h2{margin:0 0 8px;color:#d9b7ff}
+.modal p{color:#b9b1c2}
+.modal input{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #4a4352;
+ border-radius:8px;background:#141219;color:white}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap}
+.action-button{border:0;border-radius:8px;padding:12px 16px;font-weight:800;
+ background:linear-gradient(110deg,#8526d8,#b33dff);color:white}
+.secondary-button{border:1px solid #49414f;border-radius:8px;padding:12px 16px;
+ background:#302b37;color:white}
+.owner-area{display:none;margin-top:15px}
+.owner-area.show{display:block}
+.owner-row{background:#302b37;border-radius:8px;padding:10px;margin:6px 0;color:#ddd}
+.notice{font-size:12px;color:#aaa2b0;line-height:1.5}
+#toast{position:fixed;z-index:90;right:20px;bottom:20px;background:#2c2535;
+ border:1px solid #69418c;color:white;border-radius:10px;padding:12px 17px;
+ box-shadow:var(--shadow);display:none}
+@media(max-width:1450px){.games-grid{grid-template-columns:repeat(7,minmax(120px,1fr))}}
+@media(max-width:1100px){.games-grid{grid-template-columns:repeat(5,minmax(120px,1fr))}.brand{min-width:150px}}
+@media(max-width:760px){
+ .topbar{height:62px;padding:0 10px;gap:8px}.brand{min-width:0;flex:1}.brand-mark{font-size:24px}
+ .left-rail{top:62px;width:48px}.rail-button{width:38px;height:40px}
+ .page{margin-left:48px;padding:78px 12px 30px}
+ .wallet-pill{padding:8px}.wallet-button{padding:10px 12px;font-size:12px}
+ .top-icon{width:35px;height:36px}.games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ .game-card{aspect-ratio:.72}.section-head h2{font-size:19px}
+ .category-tile{flex-basis:145px;height:58px;font-size:17px}
+}
+@media(max-width:420px){.games-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top-icon.search-hide{display:none}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">NEXBET</div>
-<nav>
-<button onclick="showHome()">HOME</button>
-<button onclick="showGames()">GAMES</button>
-</nav>
-<div class="balance">🪙 <b id="balance">1000.00</b></div>
+<header class="topbar">
+ <div class="brand"><span class="brand-diamond">💎</span><div class="brand-mark">NEXBET</div></div>
+ <div class="top-spacer"></div>
+ <div class="wallet-pill"><span id="topBalance">1000.00</span><span class="wallet-icon">🔐</span><span>DL</span></div>
+ <button class="wallet-button" onclick="openWallet()">▣ Lompakko</button>
+ <button class="top-icon search-hide" title="Haku" onclick="focusSearch()">⌕</button>
+ <button class="top-icon" title="Ilmoitukset" onclick="notify('Ei uusia ilmoituksia.')">♧</button>
+ <button class="top-icon avatar-button" title="Profiili" onclick="openProfile()">♟</button>
 </header>
 
-<main>
-<section id="home" class="active">
-<div class="hero">
-<h1>WELCOME TO <span>NEXBET</span></h1>
-<p>Choose your game. Test your luck. Enjoy the experience.</p>
-<button class="primary" onclick="showGames()">PLAY NOW →</button>
-</div>
+<aside class="left-rail">
+ <button class="rail-button active" title="Etusivu" onclick="goHome()">🚀</button>
+ <button class="rail-button" title="Tapahtumat" onclick="notify('Tapahtumat avautuvat pian.')">🎉</button>
+ <button class="rail-button" title="Haku" onclick="focusSearch()">⌕</button>
+ <div class="rail-sep"></div>
+ <button class="rail-button" title="Pelit" onclick="scrollGames()">▦</button>
+ <button class="rail-button" title="Turnaukset" onclick="notify('Turnaukset avautuvat pian.')">⚔</button>
+ <button class="rail-button" title="Suosikit" onclick="notify('Lisää pelejä suosikkeihin myöhemmin.')">☆</button>
+ <button class="rail-button" title="Historia" onclick="notify('Pelihistoria ei ole käytössä demossa.')">◷</button>
+ <div class="rail-sep"></div>
+ <button class="rail-button" title="Palkinnot" onclick="notify('Palkinnot avautuvat pian.')">♙</button>
+ <button class="rail-button" title="Tavoitteet" onclick="notify('Tavoitteet avautuvat pian.')">◎</button>
+ <div style="flex:1"></div>
+ <button class="rail-button" title="Owner" onclick="openOwner()">⚙</button>
+</aside>
 
-<div class="section-title">
-<h2>🔥 Popular Games</h2>
-</div>
-<div class="games" id="popular"></div>
+<main class="page" id="homePage">
+ <div class="hero-strip" aria-label="Pikapelit">
+  <button class="category-tile cat-mines" onclick="openGame('Mines')">MINES<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-keno" onclick="openGame('Keno')">KENO<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-battles" onclick="openGame('Battles')">BATTLES<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-coin" onclick="openGame('Coinflip')">COINFLIP<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-limbo" onclick="openGame('Limbo')">LIMBO<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-wheel" onclick="openGame('Wheel')">WHEEL<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-god" onclick="openGame('Godmode')">GODMODE<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-up" onclick="openGame('Upgrader')">UPGRADER<small>NEXBET ORIGINALS</small></button>
+  <button class="category-tile cat-dice" onclick="openGame('Dice')">DICE<small>NEXBET ORIGINALS</small></button>
+ </div>
 
-<h2>🎮 All Games</h2>
-<div class="games" id="allGames"></div>
-</section>
-
-<section id="gamePanel" class="panel">
-<button class="back" onclick="showHome()">← BACK HOME</button>
-<h1 id="gameTitle">Mines</h1>
-<p id="gameDescription">Play using virtual credits.</p>
-<div id="gameArea"></div>
-<div id="result">Ready to play!</div>
-</section>
+ <div class="search-row"><input id="gameSearch" class="search-box" placeholder="⌕  Hae pelejä..." oninput="filterGames()"></div>
+ <div class="section-head"><h2>✧ NEXBET Originals</h2><span class="section-count" id="gameCount">23</span><div class="section-rule"></div></div>
+ <div class="games-grid" id="gamesGrid"></div>
+ <div class="bottom-note">NEXBET ORIGINALS • VIRTUAALISET DL-KREDIITIT • EI OIKEAA RAHAA</div>
 </main>
 
-<footer>NEXBET CASINO • VIRTUAL CREDITS ONLY</footer>
+<section class="page" id="gamePage" style="display:none">
+ <button class="secondary-button" onclick="goHome()">← TAKAISIN PELEIHIN</button>
+ <div class="section-head"><h2 id="gameHeading">Peli</h2><div class="section-rule"></div></div>
+ <div class="modal" style="margin:20px auto;max-width:560px">
+  <p id="gameDescription">Pelin demonäkymä.</p>
+  <label for="gameBet">Panostus (DL)</label>
+  <input id="gameBet" type="number" min="1" step="1" value="10" style="width:100%;padding:12px;background:#141219;border:1px solid #4a4352;border-radius:8px;color:white;margin:8px 0 14px">
+  <button class="action-button" onclick="playDemo()">PELAA DEMO</button>
+  <p id="gameResult" class="notice">Tämä on virtuaalinen demopeli.</p>
+ </div>
+</section>
+
+<div class="modal-backdrop" id="walletModal">
+ <div class="modal">
+  <h2>💎 NEXBET-lompakko</h2>
+  <p>Virtuaalinen Diamond Lock -saldo</p>
+  <h1 style="color:#55e6a5"><span id="walletBalance">1000.00</span> DL</h1>
+  <p class="notice">Saldo on tämän demoversion virtuaalista pistelaskentaa. Se ei ole oikeaa Growtopia-valuuttaa eikä sillä ole rahallista arvoa.</p>
+  <div class="modal-actions"><button class="secondary-button" onclick="closeModal('walletModal')">Sulje</button></div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="profileModal">
+ <div class="modal">
+  <h2>👤 Pelaajaprofiili</h2>
+  <label>Käyttäjänimi</label>
+  <input id="playerNameInput" value="Player" maxlength="24">
+  <div class="modal-actions">
+   <button class="action-button" onclick="savePlayerName()">Tallenna</button>
+   <button class="secondary-button" onclick="closeModal('profileModal')">Sulje</button>
+  </div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="ownerModal">
+ <div class="modal" style="max-height:90vh;overflow:auto">
+  <h2>⚙ NEXBET Owner</h2>
+  <div id="ownerLogin">
+   <p>Kirjaudu omistajana hallitaksesi demo-saldoja.</p>
+   <label>Owner-käyttäjänimi</label><input id="ownerUser" placeholder="owner">
+   <label>Owner-salasana</label><input id="ownerPass" type="password" placeholder="Salasana">
+   <button class="action-button" onclick="ownerLogin()">KIRJAUDU SISÄÄN</button>
+   <p class="notice">Vaihda OWNER_PASSWORD JavaScriptistä. Tämä selainpohjainen demo ei ole turvallinen tuotantokäyttöön.</p>
+   <p id="ownerLoginMessage" class="notice"></p>
+  </div>
+  <div id="ownerTools" class="owner-area">
+   <label>Pelaajan käyttäjänimi</label><input id="ownerTarget" placeholder="Player">
+   <label>Määrä (DL)</label><input id="ownerAmount" type="number" min="0.01" step="0.01" placeholder="15">
+   <div class="modal-actions">
+    <button class="action-button" onclick="changeBalance('add')">LISÄÄ DL</button>
+    <button class="secondary-button" onclick="changeBalance('remove')">POISTA DL</button>
+   </div>
+   <p id="ownerMessage" class="notice"></p>
+   <h3>Pelaajien saldot</h3><div id="ownerList"></div>
+   <button class="secondary-button" onclick="ownerLogout()">Kirjaudu ulos ownerista</button>
+  </div>
+  <div class="modal-actions" style="margin-top:14px"><button class="secondary-button" onclick="closeModal('ownerModal')">Sulje</button></div>
+ </div>
+</div>
+<div id="toast"></div>
 
 <script>
-let balance=1000;
-let active=false;
-let bet=10;
-let minePositions=[];
-let picks=0;
-let mines=3;
-let multiplier=1;
-let current="";
+/* ============================================================
+   NEXBET ORIGINALS — FRONT-END DEMO
+   Vaihda OWNER_PASSWORD ennen paikallista kokeilua.
+   Tuotantoversiossa tunnistus ja saldot pitää siirtää palvelimelle.
+   ============================================================ */
+const OWNER_USERNAME = "owner";
+const OWNER_PASSWORD = "VAIHDA_TAMA_SALASANA";
+const STORAGE_KEY = "nexbet_demo_balances_v1";
+let currentPlayer = localStorage.getItem("nexbet_demo_player") || "Player";
+let balances = {};
+try { balances = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { balances = {}; }
+if (typeof balances[currentPlayer] !== "number") balances[currentPlayer] = 1000;
+let ownerIsLoggedIn = false;
+let selectedGame = "";
+let lastToastTimer = null;
 
-const games=[
-["Mines","💎","Find safe tiles and avoid mines."],
-["Limbo","🚀","Try to reach your target multiplier."],
-["Dice","🎲","Roll the dice and beat your target."],
-["Coinflip","🪙","Choose heads or tails."],
-["Plinko","🔴","Drop a ball and find your prize."],
-["Wheel","🎡","Spin the lucky wheel."],
-["Keno","🔢","Pick numbers and test your luck."],
-["Tower","🏰","Climb the tower safely."],
-["Hi-Lo","🃏","Guess higher or lower."],
-["Roulette","🎯","Pick a number from 0 to 36."],
-["Blackjack","♠️","Play a simplified blackjack round."],
-["Cross the Road","🚦","Try to cross the road safely."],
-["Pump","🎈","Choose a multiplier before the crash."]
+const games = [
+ {name:"Crash",emoji:"🚀",art:"crash",tag:"SUOSITTU",desc:"Seuraa kertoimen nousua ja pysähdy ennen kierroksen päättymistä."},
+ {name:"Mines",emoji:"💎",art:"mines",tag:"ORIGINAL",desc:"Avaa turvallisia ruutuja ja vältä miinoja."},
+ {name:"Limbo",emoji:"🚀",art:"limbo",tag:"KORKEA KERROIN",desc:"Valitse tavoitekerroin ja kokeile demokierrosta."},
+ {name:"Towers",emoji:"🏰",art:"towers",tag:"ORIGINAL",desc:"Etene tornissa taso kerrallaan."},
+ {name:"Roulette",emoji:"🎡",art:"roulette",tag:"KLASSIKKO",desc:"Pyöräytä virtuaalista rulettia."},
+ {name:"Blackjack",emoji:"🂡",art:"blackjack",tag:"KORTIT",desc:"Kokeile yksinkertaista blackjack-demopeliä."},
+ {name:"Baccarat",emoji:"🃏",art:"baccarat",tag:"KORTIT",desc:"Valitse demokierroksella pelaaja tai pankkiiri."},
+ {name:"Dice",emoji:"🎲",art:"dice",tag:"NOPEA",desc:"Heitä noppaa ja testaa onneasi."},
+ {name:"Cases",emoji:"🎁",art:"cases",tag:"AVAUS",desc:"Avaa virtuaalinen yllätyslaatikko."},
+ {name:"Case Battles",emoji:"⚔️",art:"battles",tag:"BATTLE",desc:"Vertaa virtuaalisia laatikkotuloksia."},
+ {name:"Cross the Road",emoji:"🚙",art:"cross",tag:"ARCADE",desc:"Yritä ylittää tie turvallisesti."},
+ {name:"Miner",emoji:"⛏️",art:"miner",tag:"ARCADE",desc:"Kaiva virtuaalisia aarteita."},
+ {name:"Godmode",emoji:"🔮",art:"god",tag:"SPECIAL",desc:"Erikoisnäkymä NEXBETin demopelivalikoimassa."},
+ {name:"Wheel",emoji:"🎯",art:"wheel",tag:"ONNENPYÖRÄ",desc:"Pyöräytä värikästä onnenpyörää."},
+ {name:"Upgrader",emoji:"⬆️",art:"upgrader",tag:"UPGRADE",desc:"Kokeile virtuaalisen esineen päivitystä."},
+ {name:"Video Poker",emoji:"🂱",art:"video",tag:"KORTIT",desc:"Muodosta paras mahdollinen pokerikäsi."},
+ {name:"Plinko",emoji:"🟣",art:"plinko",tag:"ARCADE",desc:"Pudota pallo ja katso mihin lokeroon se päätyy."},
+ {name:"Keno",emoji:"🔢",art:"keno",tag:"NUMEROT",desc:"Valitse numerot ja katso demotulos."},
+ {name:"Tower Rush",emoji:"🗼",art:"tower",tag:"UUSI",desc:"Rakenna torni kerros kerrokselta."},
+ {name:"Pump",emoji:"🎈",art:"pump",tag:"NOPEA",desc:"Seuraa ilmapallon kasvua demokierroksella."},
+ {name:"Hi-Lo",emoji:"🃏",art:"hilo",tag:"KORTIT",desc:"Arvaa seuraavan kortin suunta."},
+ {name:"Coinflip",emoji:"🪙",art:"coin",tag:"50/50",desc:"Valitse kruuna tai klaava."},
+ {name:"Lucky Keno",emoji:"✨",art:"keno",tag:"BONUS",desc:"Toinen numeropohjainen demopeli."}
 ];
 
-function card(g){
-return `<button class="game" onclick="openGame('${g[0]}')">
-<span class="emoji">${g[1]}</span><h3>${g[0]}</h3>
-<p>${g[2]}</p></button>`;
+function saveBalances(){
+ localStorage.setItem(STORAGE_KEY, JSON.stringify(balances));
 }
-
-function init(){
-document.getElementById("allGames").innerHTML=games.map(card).join("");
-document.getElementById("popular").innerHTML=games.slice(0,5).map(card).join("");
-update();
+function getBalance(){
+ return Number(balances[currentPlayer] || 0);
 }
-function update(){
-document.getElementById("balance").textContent=balance.toFixed(2);
+function setBalance(value){
+ balances[currentPlayer] = Math.max(0, Number(value) || 0);
+ saveBalances();
+ updateBalanceUI();
 }
-function showHome(){
-document.getElementById("home").classList.add("active");
-document.getElementById("gamePanel").classList.remove("active");
-active=false;
+function updateBalanceUI(){
+ const value=getBalance().toFixed(2);
+ document.getElementById("topBalance").textContent=value;
+ document.getElementById("walletBalance").textContent=value;
 }
-function showGames(){
-showHome();
-document.getElementById("allGames").scrollIntoView({behavior:"smooth"});
+function renderGames(list=games){
+ const grid=document.getElementById("gamesGrid");
+ grid.innerHTML="";
+ list.forEach(game=>{
+  const card=document.createElement("button");
+  card.className="game-card";
+  card.type="button";
+  card.setAttribute("aria-label","Avaa "+game.name);
+  card.innerHTML='<span class="game-art art-'+game.art+'"><span class="art-emoji">'+game.emoji+'</span></span>'+
+   '<span class="game-badge">'+game.tag+'</span>'+
+   '<span class="game-title">'+game.name+'</span>'+
+   '<span class="game-sub">NEXBET ORIGINALS</span>';
+  card.addEventListener("click",()=>openGame(game.name));
+  grid.appendChild(card);
+ });
+ document.getElementById("gameCount").textContent=list.length;
+}
+function filterGames(){
+ const query=document.getElementById("gameSearch").value.trim().toLowerCase();
+ renderGames(games.filter(g=>g.name.toLowerCase().includes(query)));
+}
+function focusSearch(){
+ document.getElementById("gameSearch").focus();
+ document.getElementById("gameSearch").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function scrollGames(){
+ document.getElementById("gamesGrid").scrollIntoView({behavior:"smooth"});
+}
+function goHome(){
+ document.getElementById("homePage").style.display="block";
+ document.getElementById("gamePage").style.display="none";
 }
 function openGame(name){
-current=name;
-active=false;
-document.getElementById("home").classList.remove("active");
-document.getElementById("gamePanel").classList.add("active");
-document.getElementById("gameTitle").textContent=name;
-document.getElementById("gameDescription").textContent=
-games.find(g=>g[0]===name)[2];
-document.getElementById("result").textContent="Ready to play!";
-renderGame();
+ const game=games.find(g=>g.name===name);
+ if(!game)return;
+ selectedGame=name;
+ document.getElementById("homePage").style.display="none";
+ document.getElementById("gamePage").style.display="block";
+ document.getElementById("gameHeading").textContent=game.name;
+ document.getElementById("gameDescription").textContent=game.desc;
+ document.getElementById("gameResult").textContent="Valmis demokierrokseen. Saldo: "+getBalance().toFixed(2)+" DL.";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-function controls(extra=""){
-return `<div class="controls">
-<label>Bet amount</label>
-<input id="bet" type="number" value="10" min="1" max="1000">
-${extra}
-<button class="action" onclick="play()">PLAY</button>
-</div>`;
+function playDemo(){
+ const bet=Number(document.getElementById("gameBet").value);
+ if(!Number.isFinite(bet)||bet<=0||bet>getBalance()){
+  document.getElementById("gameResult").textContent="Tarkista panos ja saldo.";
+  return;
+ }
+ // Virtuaalinen satunnaistulos vain käyttöliittymän demon esittelyyn.
+ const won=Math.random()<0.48;
+ const payout=won?bet*1.9:0;
+ setBalance(getBalance()-bet+payout);
+ document.getElementById("gameResult").textContent=won
+  ?"DEMO-VOITTO! Palautus "+payout.toFixed(2)+" DL. Uusi saldo "+getBalance().toFixed(2)+" DL."
+  :"DEMO-KIERROS PÄÄTTYI. Menetys "+bet.toFixed(2)+" DL. Uusi saldo "+getBalance().toFixed(2)+" DL.";
 }
-function renderGame(){
-let extra="";
-if(current==="Mines")extra=`<label>Mines</label><select id="mines">
-<option value="1">1</option><option value="3" selected>3</option>
-<option value="5">5</option><option value="10">10</option>
-<option value="15">15</option></select>
-<button class="action" onclick="startMines()">START MINES</button>
-<button class="action" onclick="cashout()">CASHOUT</button>`;
-if(current==="Coinflip")extra=`<label>Side</label><select id="choice"><option>Heads</option><option>Tails</option></select>`;
-if(current==="Wheel")extra=`<label>Choice</label><select id="choice"><option>Red</option><option>Black</option></select>`;
-if(current==="Roulette")extra=`<label>Number</label><input id="choice" type="number" min="0" max="36" value="7">`;
-if(current==="Limbo")extra=`<label>Target multiplier</label><input id="target" type="number" min="1.01" value="2">`;
-if(current==="Pump")extra=`<label>Cashout multiplier</label><input id="target" type="number" min="1.1" value="2">`;
-if(current==="Dice")extra=`<label>Target (1-100)</label><input id="target" type="number" min="1" max="99" value="50">`;
-if(current==="Keno")extra=`<label>Number of picks</label><input id="target" type="number" min="1" max="10" value="5">`;
-if(current==="Tower")extra=`<label>Difficulty</label><select id="target"><option value="2">Easy</option><option value="3">Medium</option><option value="4">Hard</option></select>`;
-if(current==="Hi-Lo")extra=`<label>Guess</label><select id="choice"><option>Higher</option><option>Lower</option></select>`;
-if(current==="Blackjack")extra=`<label>Action</label><select id="choice"><option>Hit</option><option>Stand</option></select>`;
-if(current==="Cross the Road")extra=`<label>Steps</label><input id="target" type="number" min="1" max="10" value="3">`;
-if(current==="Plinko")extra=`<label>Risk</label><select id="target"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select>`;
-document.getElementById("gameArea").innerHTML=
-current==="Mines"?controls(extra)+`<div class="grid" id="mineGrid"></div>`:
-controls(extra);
+function openWallet(){document.getElementById("walletModal").classList.add("show");updateBalanceUI();}
+function openProfile(){
+ document.getElementById("playerNameInput").value=currentPlayer;
+ document.getElementById("profileModal").classList.add("show");
 }
-function play(){
-if(current==="Mines"){startMines();return;}
-let b=Number(document.getElementById("bet").value);
-if(!Number.isFinite(b)||b<=0||b>balance){say("Invalid bet or balance!");return;}
-let r=Math.random(),win=false,m=0,detail="";
-let choice=document.getElementById("choice")?.value;
-let target=Number(document.getElementById("target")?.value);
-switch(current){
-case "Coinflip":
-win=(r<.5)===(choice==="Heads");m=1.95;detail=choice;break;
-case "Wheel":
-let color=r<.5?"Red":"Black";win=color===choice;m=1.9;detail=color;break;
-case "Roulette":
-let n=Math.floor(r*37);win=n===Number(choice);m=35;detail="Number "+n;break;
-case "Dice":
-let d=Math.floor(r*100)+1;win=d>=target;m=99/(101-target);detail="Roll "+d;break;
-case "Limbo":
-let limbo=Math.max(1,Math.floor(.99/(1-r)*100)/100);win=limbo>=target;m=target;detail=limbo.toFixed(2)+"x";break;
-case "Pump":
-let crash=1/(1-r);win=crash>=target;m=target;detail="Crash "+crash.toFixed(2)+"x";break;
-case "Plinko":
-m=[.2,.5,.8,1,1.5,2,3,5,10][Math.floor(r*9)];
-m*=target===1?.7:target===3?1.3:1;win=true;detail=m.toFixed(2)+"x";break;
-case "Keno":
-let hits=Math.floor(r*(target+1));win=hits>=Math.ceil(target*.6);m=1+hits;detail=hits+" hits";break;
-case "Tower":
-win=r<Math.pow(1/target,3);m=Math.pow(target,3)*.95;detail="Tower challenge";break;
-case "Hi-Lo":
-win=choice==="Higher"?r>.5:r<=.5;m=1.9;detail=choice;break;
-case "Blackjack":
-let player=Math.floor(r*11)+11;
-let dealer=Math.floor(Math.random()*11)+16;
-win=choice==="Stand"?player>=dealer:player>dealer&&player<=21;
-m=1.9;detail="You "+player+" / Dealer "+dealer;break;
-case "Cross the Road":
-win=r<Math.pow(.7,target);m=Math.pow(1.35,target);detail=target+" steps";break;
+function savePlayerName(){
+ const name=document.getElementById("playerNameInput").value.trim();
+ if(!name){notify("Kirjoita käyttäjänimi.");return;}
+ currentPlayer=name.slice(0,24);
+ localStorage.setItem("nexbet_demo_player",currentPlayer);
+ if(typeof balances[currentPlayer]!=="number")balances[currentPlayer]=0;
+ saveBalances();updateBalanceUI();
+ closeModal("profileModal");notify("Profiili vaihdettu: "+currentPlayer);
 }
-balance-=b;
-let payout=win?b*m:0;
-balance+=payout;
-update();
-say((win?"WIN! ":"LOSS! ")+detail+" | "+(win?payout.toFixed(2):"0.00")+" credits");
+function openOwner(){
+ document.getElementById("ownerModal").classList.add("show");
+ document.getElementById("ownerLogin").style.display=ownerIsLoggedIn?"none":"block";
+ document.getElementById("ownerTools").classList.toggle("show",ownerIsLoggedIn);
+ if(ownerIsLoggedIn)renderOwnerList();
 }
-function say(t){document.getElementById("result").textContent=t;}
-function startMines(){
-if(active)return;
-bet=Number(document.getElementById("bet").value);
-mines=Number(document.getElementById("mines").value);
-if(!Number.isFinite(bet)||bet<=0||bet>balance){say("Invalid bet!");return;}
-balance-=bet;update();
-picks=0;multiplier=1;active=true;
-minePositions=[];
-while(minePositions.length<mines){
-let n=Math.floor(Math.random()*25);
-if(!minePositions.includes(n))minePositions.push(n);
+function ownerLogin(){
+ const username=document.getElementById("ownerUser").value;
+ const password=document.getElementById("ownerPass").value;
+ if(username===OWNER_USERNAME && password===OWNER_PASSWORD){
+  ownerIsLoggedIn=true;
+  document.getElementById("ownerLogin").style.display="none";
+  document.getElementById("ownerTools").classList.add("show");
+  document.getElementById("ownerLoginMessage").textContent="";
+  renderOwnerList();
+ }else{
+  document.getElementById("ownerLoginMessage").textContent="Virheellinen käyttäjänimi tai salasana.";
+ }
 }
-let grid=document.getElementById("mineGrid");
-grid.innerHTML="";
-for(let i=0;i<25;i++){
-let button=document.createElement("button");
-button.className="tile";button.textContent="✦";
-button.onclick=()=>pickMine(i,button);
-grid.appendChild(button);
+function ownerLogout(){
+ ownerIsLoggedIn=false;
+ document.getElementById("ownerPass").value="";
+ document.getElementById("ownerLogin").style.display="block";
+ document.getElementById("ownerTools").classList.remove("show");
 }
-say("Find the safe tiles!");
+function changeBalance(mode){
+ if(!ownerIsLoggedIn){notify("Owner-kirjautuminen vaaditaan.");return;}
+ const player=document.getElementById("ownerTarget").value.trim();
+ const amount=Number(document.getElementById("ownerAmount").value);
+ if(!player||!Number.isFinite(amount)||amount<=0){
+  document.getElementById("ownerMessage").textContent="Tarkista käyttäjänimi ja DL-määrä.";
+  return;
+ }
+ const old=Number(balances[player]||0);
+ if(mode==="remove"&&amount>old){
+  document.getElementById("ownerMessage").textContent="Pelaajalla ei ole tarpeeksi saldoa.";
+  return;
+ }
+ balances[player]=mode==="add"?old+amount:old-amount;
+ saveBalances();updateBalanceUI();renderOwnerList();
+ document.getElementById("ownerMessage").textContent=player+": "+balances[player].toFixed(2)+" DL";
 }
-function pickMine(i,button){
-if(!active||button.disabled)return;
-button.disabled=true;
-if(minePositions.includes(i)){
-button.className="tile mine";button.textContent="💣";
-active=false;
-document.querySelectorAll(".tile").forEach((t,j)=>{
-if(minePositions.includes(j)){t.className="tile mine";t.textContent="💣";}
+function renderOwnerList(){
+ const host=document.getElementById("ownerList");
+ host.innerHTML="";
+ Object.keys(balances).sort().forEach(player=>{
+  const row=document.createElement("div");
+  row.className="owner-row";
+  row.textContent=player+" — "+Number(balances[player]).toFixed(2)+" DL";
+  host.appendChild(row);
+ });
+}
+function closeModal(id){document.getElementById(id).classList.remove("show");}
+function notify(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;toast.style.display="block";
+ clearTimeout(lastToastTimer);
+ lastToastTimer=setTimeout(()=>toast.style.display="none",2600);
+}
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
+ backdrop.addEventListener("click",event=>{
+  if(event.target===backdrop)backdrop.classList.remove("show");
+ });
 });
-say("BOOM! You hit a mine!");
-return;
-}
-button.className="tile safe";button.textContent="💎";
-picks++;
-let p=1;
-for(let j=0;j<picks;j++)p*=(25-mines-j)/(25-j);
-multiplier=.99/p;
-say("SAFE! Multiplier "+multiplier.toFixed(2)+"x. Cashout is available.");
-}
-function cashout(){
-if(!active||picks===0)return;
-let payout=bet*multiplier;
-balance+=payout;active=false;update();
-say("CASHOUT! You won "+payout.toFixed(2)+" credits!");
-}
-init();
+document.addEventListener("keydown",event=>{
+ if(event.key==="Escape")document.querySelectorAll(".modal-backdrop.show").forEach(m=>m.classList.remove("show"));
+});
+renderGames();
+updateBalanceUI();
 </script>
 </body>
 </html>
-```
