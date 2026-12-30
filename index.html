@@ -1,943 +1,399 @@
 
-<!doctype html>
-<html lang="fi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXBET</title>
+<title>FAIRPLAY CASINO</title>
 <style>
-:root {
- --bg:#07070d;
- --panel:#11111b;
- --red:#fa1740;
- --purple:#7827ff;
- --muted:#a6a2b3;
- --green:#00dc86;
-}
-* { box-sizing:border-box; }
-body {
- margin:0;
- background:radial-gradient(ellipse at 75% -10%,#35104b 0,transparent 35%),var(--bg);
- color:white;
- font:15px/1.45 Inter,system-ui,Arial,sans-serif;
-}
-button,input,select { font:inherit; }
-button {
- cursor:pointer;
- border:0;
- color:white;
- font-weight:800;
- border-radius:10px;
- padding:11px 15px;
- background:linear-gradient(110deg,#f71940,#a90039);
-}
-button.secondary { background:#242333;border:1px solid #45324e; }
-button.purple { background:linear-gradient(110deg,#8a35ff,#4b16a9); }
-button.green { background:linear-gradient(110deg,#00bd75,#087b61); }
-.top {
- height:66px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 22px;
- background:#090910ed;
- border-bottom:1px solid #51204c;
- position:sticky;
- top:0;
- z-index:5;
-}
-.brand {
- font-size:30px;
- font-weight:1000;
- letter-spacing:-2px;
- font-style:italic;
-}
-.brand span,.hero h1 span { color:var(--red); }
-.topright { display:flex;gap:12px;align-items:center; }
-.pill {
- background:#1b1927;
- border:1px solid #3b2b4d;
- padding:9px 13px;
- border-radius:12px;
- font-weight:800;
-}
-.layout {
- display:grid;
- grid-template-columns:330px minmax(0,1fr);
- min-height:calc(100vh - 66px);
-}
-aside {
- background:#0b0a11;
- border-right:1px solid #25182d;
- padding:16px;
- display:flex;
- flex-direction:column;
- gap:13px;
-}
-.sidehead { display:flex;justify-content:space-between;font-weight:900; }
-.online { color:var(--green); }
-.chatlog {
- height:52vh;
- overflow:auto;
- display:flex;
- flex-direction:column;
- gap:12px;
-}
-.msg { padding:10px;border-bottom:1px solid #211b2a; }
-.msg small { color:var(--muted);float:right; }
-.msg p { margin:4px 0;color:#c5c1ce; }
-.chatinput { display:flex;gap:6px; }
-.chatinput input { min-width:0;flex:1; }
-main { padding:18px;max-width:1600px;width:100%;margin:auto; }
-.hero {
- min-height:218px;
- border:1px solid #76205b;
- border-radius:22px;
- padding:28px 34px;
- background:
- radial-gradient(circle at 75% 45%,#3b0d73,transparent 25%),
- linear-gradient(115deg,#270711,#090912 48%,#24064c);
- position:relative;
- overflow:hidden;
- box-shadow:inset 0 0 35px #e5004930;
-}
-.hero:after {
- content:"🔒  💎  👑";
- position:absolute;
- right:5%;
- top:32%;
- font-size:42px;
- filter:drop-shadow(0 0 15px #8d32ff);
-}
-.hero h1 {
- font-size:clamp(42px,5.3vw,76px);
- font-weight:1000;
- font-style:italic;
- margin:0;
- letter-spacing:-3px;
-}
-.hero p { font-size:18px;font-weight:800;margin:0 0 16px; }
-.section { margin:22px 0; }
-.section h2 { font-size:20px;margin:0 0 12px; }
-.tiles {
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;
-}
-.tile {
- min-height:110px;
- border-radius:15px;
- padding:17px;
- background:linear-gradient(135deg,#9b1030,#340b26);
- border:1px solid #67223c;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.tile:nth-child(2) { background:linear-gradient(135deg,#5413a7,#180c3c); }
-.tile:nth-child(3) { background:linear-gradient(135deg,#087d4d,#07372c); }
-.tile:nth-child(4) { background:linear-gradient(135deg,#0757a8,#111b56); }
-.tile strong { font-size:17px; }
-.tile span { font-size:34px; }
-.search {
- width:100%;
- margin:12px 0;
- background:#171620;
- border:1px solid #332a3c;
- border-radius:12px;
- padding:14px;
- color:white;
-}
-.games {
- display:grid;
- grid-template-columns:repeat(8,minmax(0,1fr));
- gap:10px;
-}
-.game {
- min-height:105px;
- border:1px solid #37223f;
- border-radius:14px;
- background:linear-gradient(145deg,#25203a,#10101a);
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:2px;
- transition:.15s;
-}
-.game:hover { transform:translateY(-3px);border-color:#f32b58; }
-.game i { font-style:normal;font-size:34px; }
-.game b { font-size:12px; }
-.columns {
- display:grid;
- grid-template-columns:1.4fr .8fr;
- gap:14px;
-}
-.panel {
- background:linear-gradient(145deg,#171520,#0e0d15);
- border:1px solid #302039;
- border-radius:16px;
- padding:17px;
-}
-.panel h3 { margin:0 0 12px; }
-.row { display:flex;gap:8px;align-items:center;flex-wrap:wrap; }
-.row input,.row select,input {
- background:#0c0b13;
- color:white;
- border:1px solid #403247;
- border-radius:9px;
- padding:11px;
-}
-.row input { width:110px; }
-.muted { color:var(--muted); }
-.big { font-size:28px;font-weight:950; }
-.gamearea {
- margin-top:14px;
- min-height:125px;
- border:1px dashed #56324e;
- border-radius:14px;
- padding:18px;
- text-align:center;
- background:#0b0a12;
-}
-.result { font-size:21px;font-weight:900;margin:12px; }
-.hidden { display:none!important; }
-.items {
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
- gap:9px;
-}
-.item {
- background:#171522;
- border:1px solid #3c2b4b;
- border-radius:12px;
- padding:12px;
- text-align:center;
-}
-.item .emoji { font-size:30px; }
-.item b { display:block; }
-.item small { color:#b6afc1; }
-.admin {
- border-color:#9c4d16;
- background:linear-gradient(145deg,#26170d,#141018);
-}
-.footer {
- padding:25px;
- text-align:center;
- color:#797484;
- font-size:12px;
-}
-@media(max-width:1050px) {
- .games { grid-template-columns:repeat(4,1fr); }
- .tiles { grid-template-columns:repeat(2,1fr); }
- .layout { grid-template-columns:250px 1fr; }
-}
-@media(max-width:700px) {
- .layout { display:block; }
- aside { border-right:0;border-bottom:1px solid #302039; }
- .chatlog { height:150px; }
- .hero { padding:22px; }
- .hero:after { opacity:.25; }
- .columns { grid-template-columns:1fr; }
- .games { grid-template-columns:repeat(3,1fr); }
- main { padding:12px; }
- .top { padding:0 12px; }
- .brand { font-size:24px; }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#10131c;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#191e2b;border-bottom:1px solid #30384a}
+header h1{margin:0;color:#55e6a5;letter-spacing:3px}
+header p{color:#929db0}
+.balance{background:#202839;padding:14px;text-align:center;font-size:20px}
+.balance b{color:#55e6a5}
+.container{max-width:1100px;margin:auto;padding:20px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.game{padding:18px 8px;background:#202839;border:1px solid #303b50;border-radius:10px;color:white;cursor:pointer}
+.game:hover,.game.active{border-color:#55e6a5;background:#293b3b}
+.panel{margin-top:22px;background:#1a2130;border:1px solid #303b50;border-radius:14px;padding:22px;text-align:center}
+input{background:#101722;color:white;border:1px solid #45516a;padding:12px;border-radius:7px;width:100%;margin:7px 0}
+button{background:#55e6a5;color:#102018;border:0;border-radius:7px;padding:12px 20px;font-weight:bold;cursor:pointer;margin:5px}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#35445a;color:white}
+#result{font-size:23px;margin:20px;color:#55e6a5;min-height:30px}
+#history{max-height:180px;overflow:auto;text-align:left}
+small{color:#aab5c5;overflow-wrap:anywhere}
+.fair{margin-top:20px;padding:15px;background:#111925;border-radius:10px;text-align:left}
 </style>
 </head>
 <body>
 
-<header class="top">
- <div class="brand">NEX<span>BET</span></div>
- <div class="topright">
-  <div class="pill" id="balance">💎 0 DL</div>
-  <button class="purple" onclick="showProfile()">
-   👤 <span id="usernameTop">Vierailija</span>
-  </button>
- </div>
+<header>
+<h1>FAIRPLAY CASINO</h1>
+<p>Provably Fair Gaming Platform</p>
 </header>
 
-<div class="layout">
-
-<aside>
- <div class="sidehead">
-  <span>♧ Yhteisöchat</span>
-  <span class="online">● ONLINE</span>
- </div>
-
- <div id="chatlog" class="chatlog">
-  <div class="msg">
-   <b>NexPlayer 👑</b>
-   <small>nyt</small>
-   <p>Tervetuloa NEXBET Clubiin!</p>
-  </div>
- </div>
-
- <div class="chatinput">
-  <input id="chatText" placeholder="Kirjoita viesti..." maxlength="180">
-  <button onclick="sendChat()">➤</button>
- </div>
-
- <div class="panel">
-  <b>🌧️ Rain</b>
-  <p class="muted" id="rainStatus">Seuraava rain 15 minuutin kuluttua.</p>
-  <small class="muted">Automaattinen 20 DL / 15 min, varastosta.</small>
- </div>
-
- <button class="secondary" onclick="showProfile()">Profiili / kirjautuminen</button>
- <button class="secondary hidden" id="adminNav" onclick="openAdmin()">⚙ Admin panel</button>
-</aside>
-
-<main>
-
-<section class="hero">
- <h1>NEX<span>BET</span></h1>
- <p>Pelit, yhteisö ja keräily yhdessä paikassa!</p>
- <button onclick="document.getElementById('gamesSection').scrollIntoView({behavior:'smooth'})">
-  Tutustu nyt →
- </button>
-</section>
-
-<section class="section">
- <h2>🔥 Katso tämä</h2>
- <div class="tiles">
-  <div class="tile">
-   <div><strong>Lock Collection</strong><br><small>Kerää lukkoja ja näytä kokoelmasi!</small></div>
-   <span>🔒</span>
-  </div>
-  <div class="tile">
-   <div><strong>Viikon haaste</strong><br><small>Suorita haasteita ja ansaitse palkintoja!</small></div>
-   <span>🎁</span>
-  </div>
-  <div class="tile">
-   <div><strong>Yhteisö</strong><br><small>Tutustu muiden pelaajien saavutuksiin!</small></div>
-   <span>🏆</span>
-  </div>
-  <div class="tile">
-   <div><strong>Keräily</strong><br><small>Kerää harvinaisia esineitä!</small></div>
-   <span>💎</span>
-  </div>
- </div>
-</section>
-
-<input class="search" id="search" placeholder="⌕ Etsi peliä..." oninput="filterGames()">
-
-<section class="section" id="gamesSection">
- <h2>🎮 Suositut pelit</h2>
- <div class="games" id="games"></div>
-</section>
-
-<div class="columns">
- <section class="panel">
-  <h3 id="playTitle">💣 Mines</h3>
-  <div class="row">
-   <label>Panos (DL)
-    <input id="bet" type="number" min="1" max="100000" value="5">
-   </label>
-   <label>Miinat
-    <select id="minesCount">
-     <option>3</option>
-     <option>5</option>
-     <option>10</option>
-     <option>20</option>
-    </select>
-   </label>
-   <button onclick="playGame()">Pelaa</button>
-  </div>
-  <div class="gamearea" id="gamearea">
-   <div class="big">💣</div>
-   <div class="muted">Valitse peli ja aseta panoksesi.</div>
-  </div>
- </section>
-
- <section class="panel">
-  <h3>🔒 Lock Collection / Rakeback</h3>
-  <div class="big" id="collection">0 DL</div>
-  <p class="muted">Kerätyt lukot</p>
-  <div class="big" id="rakeback">0 DL</div>
-  <p class="muted">Rakeback (5 % panoksista)</p>
-  <button class="secondary" onclick="claimRakeback()">Lunasta rakeback</button>
- </section>
+<div class="balance">
+Virtual Balance: <b id="balance">1000.00</b> credits
 </div>
 
-<section class="section panel">
- <h3>🎁 Case Opening</h3>
- <p class="muted">Esimerkkiesineitä ja arvoja. Ei virallista Growtopia-esinedataa.</p>
- <div class="row">
-  <select id="caseSelect">
-   <option value="10">Starter Case — 10 DL</option>
-   <option value="50">Rare Case — 50 DL</option>
-   <option value="100">Legend Case — 100 DL</option>
-  </select>
-  <button class="purple" onclick="openCase()">Avaa case</button>
- </div>
- <div class="items" id="caseItems"></div>
-</section>
+<div class="container">
 
-<section class="section panel">
- <h3>⚔️ Case Battle</h3>
- <p class="muted">Valitse pelimuoto ja casejen määrä.</p>
- <div class="row">
-  <select id="battleMode">
-   <option>2v2</option>
-   <option>3v3</option>
-   <option>2v2v2v2</option>
-   <option>Jackpot</option>
-   <option>Nopea finaali</option>
-  </select>
-  <input id="battleCases" type="number" value="2" min="1" max="10">
-  <button class="purple" onclick="caseBattle()">Käynnistä taistelu</button>
- </div>
- <div class="gamearea" id="battleResult">Valmiina taisteluun.</div>
-</section>
+<h2>Choose your game</h2>
+<div class="games" id="games"></div>
 
-<section class="section panel">
- <h3>💸 Tippaa pelaajalle</h3>
- <div class="row">
-  <input id="tipName" placeholder="Pelaajan nimi">
-  <input id="tipAmount" type="number" value="1" min="1">
-  <button onclick="tipPlayer()">Lähetä tippi</button>
- </div>
-</section>
+<div class="panel">
+<h2 id="gameName">Mines</h2>
+<p id="description">Choose your game and place a virtual bet.</p>
 
-<section class="section panel admin hidden" id="adminPanel">
- <h3>👑 Perustajan hallintapaneeli</h3>
- <p>Varasto: <b id="vault">20 000 000 DL</b></p>
- <div class="row">
-  <input id="adminAmount" type="number" value="1000">
-  <button class="green" onclick="adminAdd()">Lisää omaan saldoon</button>
-  <button class="secondary" onclick="adminRain()">Lähetä rain nyt</button>
- </div>
- <p class="muted">Tuotantokäyttöön tarvitaan palvelinpuolen tunnistautuminen.</p>
-</section>
+<label>Bet amount</label>
+<input id="bet" type="number" min="1" max="1000" value="10">
 
-<section class="section panel hidden" id="profilePanel">
- <h3>👤 Profiili</h3>
- <div class="row">
-  <input id="profileName" placeholder="Käyttäjänimi">
-  <input id="profilePass" type="password" placeholder="Salasana">
-  <button onclick="register()">Luo profiili</button>
-  <button class="secondary" onclick="login()">Kirjaudu</button>
-  <button class="secondary" onclick="logout()">Kirjaudu ulos</button>
- </div>
- <p class="muted">Profiilit tallennetaan tämän selaimen localStorageen. Älä käytä oikeaa salasanaasi.</p>
-</section>
+<div id="options"></div>
 
-<div class="footer">
- NEXBET · Virtuaaliset pelimerkit ja paikallisesti tallennettava pelitila. Ei oikeita rahansiirtoja.
+<button id="play" onclick="play()">PLAY</button>
+<button class="secondary" onclick="resetGame()">RESET</button>
+
+<div id="result">Ready to play!</div>
+
+<div class="fair">
+<h3>Provably Fair</h3>
+<p>Server Seed Hash:</p>
+<small id="serverHash">-</small>
+<p>Client Seed:</p>
+<input id="clientSeed" value="player123">
+<p>Nonce: <b id="nonce">0</b></p>
+<button onclick="verify()">VERIFY LAST RESULT</button>
+<button class="secondary" onclick="rotateSeed()">NEW SEED</button>
+<div id="verification"></div>
 </div>
 
-</main>
+<h3>Game History</h3>
+<div id="history"></div>
+</div>
 </div>
 
 <script>
-const GAMES = [
- ['MINES','💣'],
- ['LIMBO','🌑'],
- ['TOWER','🗼'],
- ['WHEEL','🎡'],
- ['PLINKO','🔵'],
- ['KENO','🟢'],
- ['BLACKJACK','🂡'],
- ['ROULETTE','🎯'],
- ['DICE','🎲'],
- ['REME','🎰'],
- ['COINFLIP','🪙'],
- ['HILO','🃏'],
- ['CROSS THE ROAD','🐔'],
- ['PUMP','🎃']
+const gameNames=[
+"Mines","Limbo","Tower","Wheel","Plinko","Keno",
+"Blackjack","Roulette","Dice","Reme","Coinflip",
+"Hi-Lo","Cross the Road","Pump"
 ];
 
-const sampleItems = [
- ['Dirt','🟫',2],
- ['World Lock','🔒',10],
- ['Diamond Lock','💎',100],
- ['Blue Gem Lock','🔷',1000],
- ['Rayman’s Fist','👊',650],
- ['Magplant','🧲',450],
- ['Gaia’s Beacon','🌱',300],
- ['Growscan','📡',220],
- ['Phoenix Wings','🪽',180],
- ['Golden Angel Wings','✨',90],
- ['Geiger Counter','📟',45],
- ['Harvester','🌾',30]
-];
+let balance=1000;
+let nonce=0;
+let current="Mines";
+let lastRound=null;
+let serverSeed=randomSeed();
+let serverHash="";
+let history=[];
 
-const state = {
- user:null,
- balance:0,
- collection:0,
- rake:0,
- vault:20000000,
- spent:0,
- chat:[],
- users:{},
- lastRain:Date.now()
-};
-
-function load() {
- try {
-  const s = JSON.parse(localStorage.getItem('nexbet_demo') || '{}');
-  Object.assign(state,s);
-  state.users = s.users || {};
-  state.chat = s.chat || [];
- } catch(e) {}
- render();
+function randomSeed(){
+ const a=new Uint8Array(32);
+ crypto.getRandomValues(a);
+ return Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");
 }
 
-function save() {
- localStorage.setItem('nexbet_demo',JSON.stringify(state));
+async function sha(text){
+ const data=new TextEncoder().encode(text);
+ const hash=await crypto.subtle.digest("SHA-256",data);
+ return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
 }
 
-function render() {
- document.getElementById('balance').textContent =
-  '💎 ' + fmt(state.balance) + ' DL';
-
- document.getElementById('usernameTop').textContent =
-  state.user || 'Vierailija';
-
- document.getElementById('collection').textContent =
-  fmt(state.collection) + ' DL';
-
- document.getElementById('rakeback').textContent =
-  fmt(state.rake) + ' DL';
-
- document.getElementById('vault').textContent =
-  fmt(state.vault) + ' DL';
-
- document.getElementById('adminNav').classList.toggle(
-  'hidden',state.user !== 'Founder'
+async function hmac(key,message){
+ const cryptoKey=await crypto.subtle.importKey(
+  "raw",new TextEncoder().encode(key),
+  {name:"HMAC",hash:"SHA-256"},false,["sign"]
  );
-
- document.getElementById('adminPanel').classList.toggle(
-  'hidden',state.user !== 'Founder'
+ const signature=await crypto.subtle.sign(
+  "HMAC",cryptoKey,new TextEncoder().encode(message)
  );
-
- document.getElementById('chatlog').innerHTML =
-  state.chat.map(m =>
-   `<div class="msg">
-    <b>${esc(m.u)}</b>
-    <small>${m.t}</small>
-    <p>${esc(m.text)}</p>
-   </div>`
-  ).join('') || '<p class="muted">Ei viestejä vielä.</p>';
-
- document.getElementById('chatlog').scrollTop = 99999;
+ return Array.from(new Uint8Array(signature),
+  x=>x.toString(16).padStart(2,"0")).join("");
 }
 
-function fmt(n) {
- return Math.floor(Number(n)||0).toLocaleString('fi-FI');
+function randomSeedValue(hash){
+ return parseInt(hash.slice(0,13),16)/0x10000000000000;
 }
 
-function esc(s) {
- return String(s).replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- }[c]));
+async function init(){
+ serverHash=await sha(serverSeed);
+ document.getElementById("serverHash").textContent=serverHash;
+ renderGames();
+ renderOptions();
+ updateBalance();
 }
 
-function notify(t) {
- document.getElementById('gamearea').innerHTML =
-  '<div class="result">' + t + '</div>';
+function renderGames(){
+ const box=document.getElementById("games");
+ box.innerHTML="";
+ gameNames.forEach(name=>{
+  const b=document.createElement("button");
+  b.className="game"+(name===current?" active":"");
+  b.textContent=name;
+  b.onclick=()=>selectGame(name);
+  box.appendChild(b);
+ });
 }
 
-function showProfile() {
- document.getElementById('profilePanel').classList.toggle('hidden');
+function selectGame(name){
+ current=name;
+ document.getElementById("gameName").textContent=name;
+ document.getElementById("description").textContent=
+  "Play "+name+" using virtual credits.";
+ document.getElementById("result").textContent="Ready to play!";
+ renderGames();
+ renderOptions();
 }
 
-function register() {
- let n = document.getElementById('profileName').value.trim();
- let p = document.getElementById('profilePass').value;
+function renderOptions(){
+ const box=document.getElementById("options");
+ box.innerHTML="";
 
- if(!n || p.length < 4)
-  return alert('Anna nimi ja vähintään 4 merkin salasana.');
-
- if(state.users[n])
-  return alert('Nimi on jo käytössä.');
-
- state.users[n] = {
-  pass:p,
-  balance:100,
-  collection:0,
-  rake:0
+ const add=(label,type,value,opts)=>{
+  const l=document.createElement("label");
+  l.textContent=label;
+  const input=document.createElement("input");
+  input.id="option_"+label.replace(/\W/g,"");
+  input.type=type;
+  if(type==="number"){
+   input.value=value;
+   input.min=opts?.min??1;
+   input.max=opts?.max??100;
+  }else if(type==="select-one"){
+   (opts||[]).forEach(o=>{
+    const op=document.createElement("option");
+    op.value=o;op.textContent=o;input.appendChild(op);
+   });
+  }
+  box.append(l,input);
  };
 
- state.user = n;
- state.balance = 100;
- state.collection = 0;
- state.rake = 0;
-
- save();
- render();
- alert('Profiili luotu. Aloitussaldo 100 DL.');
+ if(current==="Mines") add("Mines count","number",3,{min:1,max:24});
+ if(current==="Tower") add("Tower difficulty","number",3,{min:1,max:5});
+ if(current==="Limbo") add("Target multiplier","number",2,{min:1.01,max:1000});
+ if(current==="Dice") add("Target number","number",50,{min:1,max:99});
+ if(current==="Roulette") add("Pick number (0-36)","number",7,{min:0,max:36});
+ if(current==="Keno") add("Number of picks","number",5,{min:1,max:10});
+ if(current==="Plinko") add("Risk (1-3)","number",2,{min:1,max:3});
+ if(current==="Wheel") add("Wheel choice","select-one","Red",["Red","Black","Green"]);
+ if(current==="Coinflip") add("Side","select-one","Heads",["Heads","Tails"]);
+ if(current==="Hi-Lo") add("Guess","select-one","Higher",["Higher","Lower"]);
+ if(current==="Cross the Road") add("Steps","number",3,{min:1,max:10});
+ if(current==="Pump") add("Cashout target","number",2,{min:1.01,max:20});
+ if(current==="Reme") add("Target multiplier","number",2,{min:1.01,max:100});
+ if(current==="Blackjack") add("Action","select-one","Hit",["Hit","Stand"]);
 }
 
-function login() {
- let n = document.getElementById('profileName').value.trim();
- let p = document.getElementById('profilePass').value;
+function option(label,defaultValue){
+ const el=document.getElementById("option_"+label.replace(/\W/g,""));
+ return el?el.value:defaultValue;
+}
 
- if(n === 'Founder' && p === 'founder-2026') {
-  state.user = 'Founder';
-  state.balance = state.balance || 100;
-  save();
-  render();
-  return alert('Founder-kirjautuminen. Vaihda tämä tunnistus palvelinpuolen kirjautumiseen ennen julkaisua.');
+function updateBalance(){
+ document.getElementById("balance").textContent=balance.toFixed(2);
+}
+
+function resetGame(){
+ document.getElementById("result").textContent="Ready to play!";
+}
+
+async function play(){
+ const bet=Number(document.getElementById("bet").value);
+ if(!Number.isFinite(bet)||bet<1||bet>balance){
+  alert("Invalid bet or insufficient balance.");
+  return;
  }
 
- let u = state.users[n];
+ const playButton=document.getElementById("play");
+ playButton.disabled=true;
 
- if(!u || u.pass !== p)
-  return alert('Virheellinen kirjautuminen.');
+ try{
+  const client=document.getElementById("clientSeed").value||"player";
+  const roundNonce=nonce++;
+  const message=client+":"+roundNonce;
+  const hash=await hmac(serverSeed,message);
+  const r=randomSeedValue(hash);
 
- state.user = n;
- state.balance = u.balance || 0;
- state.collection = u.collection || 0;
- state.rake = u.rake || 0;
+  let win=false;
+  let multiplier=0;
+  let details="";
 
- save();
- render();
-}
+  switch(current){
+   case "Mines":{
+    const mines=Number(option("Mines count",3));
+    const safe=(25-mines)/25;
+    win=r<Math.pow(safe,2);
+    multiplier=win?1/(safe*safe)*0.95:0;
+    details="Mine field: "+mines+" mines";
+    break;
+   }
+   case "Limbo":{
+    const target=Number(option("Target multiplier",2));
+    const roll=Math.max(1,Math.floor(0.99/(1-r)*100)/100);
+    win=roll>=target;
+    multiplier=win?target:0;
+    details="Rolled multiplier: "+roll.toFixed(2)+"x";
+    break;
+   }
+   case "Tower":{
+    const difficulty=Number(option("Tower difficulty",3));
+    const chance=1/difficulty;
+    win=r<Math.pow(chance,3);
+    multiplier=win?Math.pow(difficulty,3)*0.95:0;
+    details="Difficulty: "+difficulty;
+    break;
+   }
+   case "Wheel":{
+    const roll=Math.floor(r*37);
+    const choice=option("Wheel choice","Red");
+    const color=roll===0?"Green":roll%2===0?"Black":"Red";
+    win=color===choice;
+    multiplier=win?(choice==="Green"?35:1.9):0;
+    details="Wheel landed on "+color+" ("+roll+")";
+    break;
+   }
+   case "Plinko":{
+    const risk=Number(option("Risk (1-3)",2));
+    const slot=Math.floor(r*9);
+    multiplier=[0.2,0.5,0.8,1,1.5,2,3,5,10][slot];
+    multiplier*=risk===1?0.7:risk===3?1.3:1;
+    win=multiplier>0;
+    details="Plinko slot: "+slot;
+    break;
+   }
+   case "Keno":{
+    const picks=Number(option("Number of picks",5));
+    const hits=Math.floor(r*(picks+1));
+    win=hits>=Math.ceil(picks*0.6);
+    multiplier=win?1+hits:0;
+    details="Simulated hits: "+hits;
+    break;
+   }
+   case "Blackjack":{
+    const action=option("Action","Hit");
+    const player= Math.floor(r*11)+11;
+    const dealer= Math.floor(((r*7)%1)*11)+16;
+    win=action==="Stand"?player>=dealer:player<=21&&player>dealer;
+    multiplier=win?1.9:0;
+    details="Player: "+player+" | Dealer: "+dealer+" | "+action;
+    break;
+   }
+   case "Roulette":{
+    const pick=Number(option("Pick number (0-36)",7));
+    const roll=Math.floor(r*37);
+    win=pick===roll;
+    multiplier=win?35:0;
+    details="Result: "+roll;
+    break;
+   }
+   case "Dice":{
+    const target=Number(option("Target number",50));
+    const roll=Math.floor(r*100)+1;
+    win=roll>=target;
+    multiplier=win?99/(101-target):0;
+    details="Dice roll: "+roll;
+    break;
+   }
+   case "Reme":{
+    const target=Number(option("Target multiplier",2));
+    const roll=1+Math.floor(r*500)/100;
+    win=roll>=target;
+    multiplier=win?target:0;
+    details="Reme multiplier: "+roll.toFixed(2)+"x";
+    break;
+   }
+   case "Coinflip":{
+    const side=option("Side","Heads");
+    const result=r<0.5?"Heads":"Tails";
+    win=side===result;
+    multiplier=win?1.95:0;
+    details="Coin landed: "+result;
+    break;
+   }
+   case "Hi-Lo":{
+    const guess=option("Guess","Higher");
+    const roll=Math.floor(r*100)+1;
+    win=guess==="Higher"?roll>50:roll<=50;
+    multiplier=win?1.9:0;
+    details="Card value: "+roll;
+    break;
+   }
+   case "Cross the Road":{
+    const steps=Number(option("Steps",3));
+    const success=Math.pow(0.7,steps);
+    win=r<success;
+    multiplier=win?Math.pow(1.35,steps):0;
+    details="Road crossings: "+steps;
+    break;
+   }
+   case "Pump":{
+    const target=Number(option("Cashout target",2));
+    const crash=1/(1-r);
+    win=crash>=target;
+    multiplier=win?target:0;
+    details="Crash point: "+Math.min(crash,100).toFixed(2)+"x";
+    break;
+   }
+  }
 
-function logout() {
- state.user = null;
- save();
- render();
-}
+  const payout=win?bet*multiplier:0;
+  balance=balance-bet+payout;
+  updateBalance();
 
-function syncUser() {
- if(state.user && state.users[state.user]) {
-  Object.assign(state.users[state.user],{
-   balance:state.balance,
-   collection:state.collection,
-   rake:state.rake
-  });
+  const result=document.getElementById("result");
+  result.textContent=(win?"WIN! +":"LOSS -")+
+   (win?(payout-bet).toFixed(2):bet.toFixed(2))+
+   " credits | "+details;
+
+  lastRound={serverSeed,clientSeed:client,nonce:roundNonce,
+   hash,game:current,bet,win,multiplier,details};
+
+  history.unshift(current+" | "+(win?"WIN":"LOSS")+" | "+details);
+  document.getElementById("history").innerHTML=
+   history.slice(0,30).map(x=>"<p>"+x.replace(/</g,"&lt;")+"</p>").join("");
+
+  document.getElementById("nonce").textContent=nonce;
+
+ }catch(e){
+  document.getElementById("result").textContent="Error: "+e.message;
+ }finally{
+  playButton.disabled=false;
  }
 }
 
-function addBalance(n) {
- state.balance += n;
- syncUser();
- save();
- render();
-}
-
-function openAdmin() {
- document.getElementById('adminPanel').classList.toggle('hidden');
-}
-
-function adminAdd() {
- if(state.user !== 'Founder')
-  return alert('Vain perustaja.');
-
- let n = Number(document.getElementById('adminAmount').value);
-
- if(n < 1 || n > state.vault)
-  return alert('Tarkista summa ja varasto.');
-
- state.vault -= n;
- addBalance(n);
- notify('+' + fmt(n) + ' DL lisätty varantoon perustajan toimesta.');
-}
-
-function rain() {
- if(state.vault < 20) return;
-
- state.vault -= 20;
-
- state.chat.push({
-  u:'🌧️ NEXBET RAIN',
-  text:'Automaattinen rain: 20 DL jaettu varastosta!',
-  t:new Date().toLocaleTimeString('fi-FI')
- });
-
- if(state.user) state.balance += 20;
-
- syncUser();
- state.lastRain = Date.now();
-
- save();
- render();
-
- document.getElementById('rainStatus').textContent =
-  'Rain jaettu! Seuraava 15 minuutin kuluttua.';
-}
-
-function adminRain() {
- if(state.user !== 'Founder') return;
- rain();
-}
-
-function sendChat() {
- let x = document.getElementById('chatText');
- let t = x.value.trim();
-
- if(!t) return;
-
- if(!state.user)
-  return alert('Luo profiili tai kirjaudu ensin.');
-
- state.chat.push({
-  u:state.user,
-  text:t,
-  t:new Date().toLocaleTimeString('fi-FI')
- });
-
- state.chat = state.chat.slice(-60);
- x.value = '';
-
- save();
- render();
-}
-
-function tipPlayer() {
- let n = document.getElementById('tipName').value.trim();
- let a = Number(document.getElementById('tipAmount').value);
-
- if(!state.user)
-  return alert('Kirjaudu ensin.');
-
- if(!n || n === state.user || a < 1 || a > state.balance)
-  return alert('Tarkista vastaanottaja ja saldo.');
-
- if(!state.users[n])
-  return alert('Vastaanottajaa ei löydy tästä palvelusta.');
-
- state.balance -= a;
- state.users[n].balance = (state.users[n].balance || 0) + a;
-
- syncUser();
- save();
- render();
-
- alert('Tippi lähetetty: ' + a + ' DL');
-}
-
-function chooseGame(name) {
- document.getElementById('playTitle').textContent = '🎮 ' + name;
-
- document.getElementById('gamearea').innerHTML =
-  '<div class="big">' +
-  (GAMES.find(g=>g[0]===name)?.[1] || '🎮') +
-  '</div><div class="muted">Aseta panos ja paina Pelaa.</div>';
-
- document.getElementById('gamesSection').scrollIntoView({
-  behavior:'smooth',
-  block:'center'
- });
-}
-
-function drawGames() {
- document.getElementById('games').innerHTML =
-  GAMES.map(([n,e]) =>
-   `<button class="game" onclick="chooseGame('${n}')">
-    <i>${e}</i><b>${n}</b>
-   </button>`
-  ).join('');
-}
-
-function filterGames() {
- let q = document.getElementById('search').value.toLowerCase();
-
- document.querySelectorAll('.game').forEach(el => {
-  el.style.display =
-   el.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
- });
-}
-
-function playGame() {
- if(!state.user)
-  return alert('Luo profiili ensin.');
-
- let bet = Number(document.getElementById('bet').value);
-
- if(!Number.isInteger(bet) || bet < 1 || bet > state.balance)
-  return alert('Panos ei kelpaa tai saldo ei riitä.');
-
- let name = document.getElementById('playTitle').textContent.replace('🎮 ','');
-
- state.balance -= bet;
- state.spent += bet;
- state.rake += Math.floor(bet * .05);
-
- let chances = {
-  MINES:.42,
-  LIMBO:.38,
-  TOWER:.40,
-  WHEEL:.45,
-  PLINKO:.44,
-  KENO:.35,
-  BLACKJACK:.43,
-  ROULETTE:.38,
-  DICE:.48,
-  REME:.30,
-  COINFLIP:.48,
-  HILO:.45,
-  'CROSS THE ROAD':.40,
-  PUMP:.40
- };
-
- let multipliers = {
-  MINES:1.8,
-  LIMBO:2.1,
-  TOWER:2.2,
-  WHEEL:1.9,
-  PLINKO:1.7,
-  KENO:2.5,
-  BLACKJACK:1.9,
-  ROULETTE:2,
-  DICE:1.9,
-  REME:3,
-  COINFLIP:1.9,
-  HILO:1.8,
-  'CROSS THE ROAD':2.2,
-  PUMP:2.4
- };
-
- let win = Math.random() < (chances[name] || .4);
- let multiplier = multipliers[name] || 2;
- let payout = win ? Math.floor(bet * multiplier) : 0;
-
- if(payout) {
-  state.balance += payout;
-  state.collection += Math.floor(payout / 100);
+async function verify(){
+ const box=document.getElementById("verification");
+ if(!lastRound){
+  box.textContent="No round to verify.";
+  return;
  }
 
- syncUser();
- save();
- render();
-
- notify(
-  win
-  ? '🎉 SAIT PALKINNOKSI ' + fmt(payout) + ' DL (kerroin ' + multiplier + 'x)'
-  : '💥 Ei voittoa tällä kierroksella. Panos ' + bet + ' DL menetetty.'
+ const round=lastRound;
+ const commitment=await sha(round.serverSeed);
+ const recalculated=await hmac(
+  round.serverSeed,round.clientSeed+":"+round.nonce
  );
+ const valid=commitment===serverHash && recalculated===round.hash;
+
+ box.innerHTML=`
+ <p>${valid?"Verification successful":"Verification failed"}</p>
+ <small>Server seed: ${round.serverSeed}</small><br>
+ <small>Commitment: ${commitment}</small><br>
+ <small>Round hash: ${recalculated}</small>`;
 }
 
-function openCase() {
- if(!state.user)
-  return alert('Kirjaudu ensin.');
-
- let cost = Number(document.getElementById('caseSelect').value);
-
- if(state.balance < cost)
-  return alert('Saldo ei riitä.');
-
- state.balance -= cost;
- state.spent += cost;
- state.rake += Math.floor(cost * .05);
-
- let item = sampleItems[Math.floor(Math.random() * sampleItems.length)];
- let value = item[2] * (Math.random() < .15 ? 6 : 1);
-
- state.balance += value;
-
- syncUser();
- save();
- render();
-
- document.getElementById('caseItems').innerHTML =
-  `<div class="item">
-   <div class="emoji">${item[1]}</div>
-   <b>${item[0]}</b>
-   <small>Arvo ${fmt(value)} DL</small>
-   ${value > cost * 5 ? '<p>⭐ TÄHTISPINNI! ⭐</p>' : ''}
-  </div>`;
-}
-
-function caseBattle() {
- if(!state.user)
-  return alert('Kirjaudu ensin.');
-
- let count = Math.max(1,Math.min(10,
-  Number(document.getElementById('battleCases').value) || 1
- ));
-
- let mode = document.getElementById('battleMode').value;
- let cost = count * 50;
-
- if(state.balance < cost)
-  return alert('Case Battle maksaa 50 DL / case.');
-
- state.balance -= cost;
- state.spent += cost;
- state.rake += Math.floor(cost * .05);
-
- let teams =
-  mode === '2v2' ? 2 :
-  mode === '3v3' ? 2 :
-  mode === '2v2v2v2' ? 4 :
-  mode === 'Jackpot' ? 4 : 2;
-
- let rolls = Array.from(
-  {length:teams},
-  () => Math.floor(Math.random() * cost * 2.6)
- );
-
- let winner = Math.max(...rolls);
- let payout = winner > cost ? Math.floor(winner * teams * .75) : 0;
-
- state.balance += payout;
-
- syncUser();
- save();
- render();
-
- document.getElementById('battleResult').innerHTML =
-  `<div class="result">
-   ${mode} — ${payout ? '🏆 Palkinto ' + fmt(payout) + ' DL' : 'Ei voittoa tällä kertaa'}
-  </div>
-  <p>${rolls.map((v,i)=>'Joukkue '+(i+1)+': '+fmt(v)+' DL').join(' · ')}</p>
-  <small class="muted">Ottelu ja vastustajat ovat paikallisesti simuloituja.</small>`;
-}
-
-function claimRakeback() {
- let n = state.rake;
-
- if(!n)
-  return alert('Ei vielä lunastettavaa rakebackia.');
-
- state.rake = 0;
- state.balance += n;
-
- syncUser();
- save();
- render();
-
- alert('Lunastit ' + n + ' DL rakebackia.');
-}
-
-function init() {
- drawGames();
-
- document.getElementById('caseItems').innerHTML =
-  sampleItems.slice(0,6).map(i =>
-   `<div class="item">
-    <div class="emoji">${i[1]}</div>
-    <b>${i[0]}</b>
-    <small>Esimerkkiarvo ${i[2]} DL</small>
-   </div>`
-  ).join('');
-
- load();
-
- let elapsed = Date.now() - state.lastRain;
-
- if(elapsed >= 900000) rain();
-
- setInterval(() => {
-  let left = Math.max(0,900000 - (Date.now() - state.lastRain));
-
-  document.getElementById('rainStatus').textContent =
-   left === 0
-   ? 'Rain tulossa…'
-   : 'Seuraava rain ' + Math.ceil(left / 60000) + ' min kuluttua.';
-
-  if(left === 0) rain();
- },1000);
+async function rotateSeed(){
+ serverSeed=randomSeed();
+ serverHash=await sha(serverSeed);
+ document.getElementById("serverHash").textContent=serverHash;
+ nonce=0;
+ lastRound=null;
+ document.getElementById("nonce").textContent=nonce;
+ document.getElementById("verification").textContent="New seed created.";
 }
 
 init();
