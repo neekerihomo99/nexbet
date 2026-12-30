@@ -3,400 +3,223 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FAIRPLAY CASINO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXBET | Mines</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131c;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:#191e2b;border-bottom:1px solid #30384a}
-header h1{margin:0;color:#55e6a5;letter-spacing:3px}
-header p{color:#929db0}
-.balance{background:#202839;padding:14px;text-align:center;font-size:20px}
-.balance b{color:#55e6a5}
-.container{max-width:1100px;margin:auto;padding:20px}
-.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.game{padding:18px 8px;background:#202839;border:1px solid #303b50;border-radius:10px;color:white;cursor:pointer}
-.game:hover,.game.active{border-color:#55e6a5;background:#293b3b}
-.panel{margin-top:22px;background:#1a2130;border:1px solid #303b50;border-radius:14px;padding:22px;text-align:center}
-input{background:#101722;color:white;border:1px solid #45516a;padding:12px;border-radius:7px;width:100%;margin:7px 0}
-button{background:#55e6a5;color:#102018;border:0;border-radius:7px;padding:12px 20px;font-weight:bold;cursor:pointer;margin:5px}
-button:hover{filter:brightness(1.1)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#35445a;color:white}
-#result{font-size:23px;margin:20px;color:#55e6a5;min-height:30px}
-#history{max-height:180px;overflow:auto;text-align:left}
-small{color:#aab5c5;overflow-wrap:anywhere}
-.fair{margin-top:20px;padding:15px;background:#111925;border-radius:10px;text-align:left}
+body{margin:0;background:#101014;color:white;font-family:Arial}
+header{height:65px;background:#19191f;display:flex;
+align-items:center;justify-content:space-between;padding:0 22px}
+.logo{font-size:25px;font-weight:900;color:#a879ff}
+.balance{background:#292530;padding:12px 18px;border-radius:9px}
+main{max-width:1000px;margin:35px auto;padding:15px}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:20px}
+.panel,.board{background:#1b1b23;padding:22px;border-radius:14px}
+label{display:block;color:#aaa;margin:17px 0 7px}
+input,select{width:100%;padding:13px;background:#292932;
+color:white;border:1px solid #444;border-radius:7px}
+button{border:0;border-radius:8px;padding:14px;
+font-weight:bold;cursor:pointer}
+.play{background:#a879ff;color:white;width:100%;margin-top:20px}
+.cash{background:#36d995;color:#101014;width:100%;margin-top:10px}
+.cash:disabled{opacity:.4}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);
+gap:10px;margin:20px auto;max-width:490px}
+.tile{aspect-ratio:1;background:#30303c;color:white;
+font-size:26px;border-radius:10px;border-bottom:5px solid #20202a}
+.tile:hover{background:#424252}
+.tile.safe{background:#36d995;color:#10271c}
+.tile.mine{background:#fa526a;color:white}
+.tile:disabled{cursor:default}
+.stats{display:flex;justify-content:space-around;gap:8px;
+text-align:center;flex-wrap:wrap}
+.stat{background:#292932;padding:12px;border-radius:8px;flex:1}
+.stat b{display:block;color:#a879ff;font-size:20px;margin-top:6px}
+#message{text-align:center;min-height:30px;font-weight:bold}
+h2{margin-top:0}
+@media(max-width:700px){
+.layout{grid-template-columns:1fr}
+main{margin:10px auto}
+.grid{gap:6px}
+}
 </style>
 </head>
 <body>
-
 <header>
-<h1>FAIRPLAY CASINO</h1>
-<p>Provably Fair Gaming Platform</p>
+<div class="logo">NEXBET</div>
+<div class="balance">Balance: <b id="balance">1000.00</b> 🪙</div>
 </header>
 
-<div class="balance">
-Virtual Balance: <b id="balance">1000.00</b> credits
-</div>
-
-<div class="container">
-
-<h2>Choose your game</h2>
-<div class="games" id="games"></div>
-
-<div class="panel">
-<h2 id="gameName">Mines</h2>
-<p id="description">Choose your game and place a virtual bet.</p>
-
+<main>
+<h2>💎 Mines</h2>
+<div class="layout">
+<section class="panel">
+<h3>Bet settings</h3>
 <label>Bet amount</label>
-<input id="bet" type="number" min="1" max="1000" value="10">
+<input id="bet" type="number" value="10" min="1">
 
-<div id="options"></div>
+<label>Number of mines</label>
+<select id="mines">
+<option value="1">1 Mine</option>
+<option value="3" selected>3 Mines</option>
+<option value="5">5 Mines</option>
+<option value="10">10 Mines</option>
+<option value="15">15 Mines</option>
+<option value="20">20 Mines</option>
+<option value="24">24 Mines</option>
+</select>
 
-<button id="play" onclick="play()">PLAY</button>
-<button class="secondary" onclick="resetGame()">RESET</button>
+<button class="play" id="start" onclick="startGame()">START GAME</button>
+<button class="cash" id="cash" onclick="cashout()" disabled>CASHOUT</button>
 
-<div id="result">Ready to play!</div>
-
-<div class="fair">
-<h3>Provably Fair</h3>
-<p>Server Seed Hash:</p>
-<small id="serverHash">-</small>
-<p>Client Seed:</p>
-<input id="clientSeed" value="player123">
-<p>Nonce: <b id="nonce">0</b></p>
-<button onclick="verify()">VERIFY LAST RESULT</button>
-<button class="secondary" onclick="rotateSeed()">NEW SEED</button>
-<div id="verification"></div>
+<hr style="border-color:#333;margin:22px 0">
+<div class="stats">
+<div class="stat">Multiplier<b id="mult">1.00x</b></div>
+<div class="stat">Profit<b id="profit">0.00</b></div>
 </div>
+<p style="color:#aaa;font-size:12px">Virtual credits only. No real money.</p>
+</section>
 
-<h3>Game History</h3>
-<div id="history"></div>
+<section class="board">
+<div id="message">Choose your bet and start playing!</div>
+<div class="grid" id="grid"></div>
+<div class="stats">
+<div class="stat">Safe picks<b id="picks">0</b></div>
+<div class="stat">Mines<b id="mineCount">3</b></div>
 </div>
+</section>
 </div>
+</main>
 
 <script>
-const gameNames=[
-"Mines","Limbo","Tower","Wheel","Plinko","Keno",
-"Blackjack","Roulette","Dice","Reme","Coinflip",
-"Hi-Lo","Cross the Road","Pump"
-];
-
 let balance=1000;
-let nonce=0;
-let current="Mines";
-let lastRound=null;
-let serverSeed=randomSeed();
-let serverHash="";
-let history=[];
+let active=false;
+let mines=[];
+let selected=0;
+let mineCount=3;
+let bet=0;
+let multiplier=1;
+let ended=true;
 
-function randomSeed(){
- const a=new Uint8Array(32);
+const $=id=>document.getElementById(id);
+
+function update(){
+ $("balance").textContent=balance.toFixed(2);
+ $("mult").textContent=multiplier.toFixed(2)+"x";
+ $("profit").textContent=active?(bet*multiplier-bet).toFixed(2):"0.00";
+ $("picks").textContent=selected;
+ $("mineCount").textContent=mineCount;
+}
+
+function randomInt(max){
+ const a=new Uint32Array(1);
  crypto.getRandomValues(a);
- return Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");
+ return a[0]%max;
 }
 
-async function sha(text){
- const data=new TextEncoder().encode(text);
- const hash=await crypto.subtle.digest("SHA-256",data);
- return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
-}
-
-async function hmac(key,message){
- const cryptoKey=await crypto.subtle.importKey(
-  "raw",new TextEncoder().encode(key),
-  {name:"HMAC",hash:"SHA-256"},false,["sign"]
- );
- const signature=await crypto.subtle.sign(
-  "HMAC",cryptoKey,new TextEncoder().encode(message)
- );
- return Array.from(new Uint8Array(signature),
-  x=>x.toString(16).padStart(2,"0")).join("");
-}
-
-function randomSeedValue(hash){
- return parseInt(hash.slice(0,13),16)/0x10000000000000;
-}
-
-async function init(){
- serverHash=await sha(serverSeed);
- document.getElementById("serverHash").textContent=serverHash;
- renderGames();
- renderOptions();
- updateBalance();
-}
-
-function renderGames(){
- const box=document.getElementById("games");
- box.innerHTML="";
- gameNames.forEach(name=>{
+function makeGrid(){
+ $("grid").innerHTML="";
+ for(let i=0;i<25;i++){
   const b=document.createElement("button");
-  b.className="game"+(name===current?" active":"");
-  b.textContent=name;
-  b.onclick=()=>selectGame(name);
-  box.appendChild(b);
- });
+  b.className="tile";
+  b.textContent="✦";
+  b.onclick=()=>pick(i);
+  b.id="tile"+i;
+  $("grid").appendChild(b);
+ }
 }
 
-function selectGame(name){
- current=name;
- document.getElementById("gameName").textContent=name;
- document.getElementById("description").textContent=
-  "Play "+name+" using virtual credits.";
- document.getElementById("result").textContent="Ready to play!";
- renderGames();
- renderOptions();
-}
+function startGame(){
+ if(active)return;
+ bet=Number($("bet").value);
+ mineCount=Number($("mines").value);
 
-function renderOptions(){
- const box=document.getElementById("options");
- box.innerHTML="";
-
- const add=(label,type,value,opts)=>{
-  const l=document.createElement("label");
-  l.textContent=label;
-  const input=document.createElement("input");
-  input.id="option_"+label.replace(/\W/g,"");
-  input.type=type;
-  if(type==="number"){
-   input.value=value;
-   input.min=opts?.min??1;
-   input.max=opts?.max??100;
-  }else if(type==="select-one"){
-   (opts||[]).forEach(o=>{
-    const op=document.createElement("option");
-    op.value=o;op.textContent=o;input.appendChild(op);
-   });
-  }
-  box.append(l,input);
- };
-
- if(current==="Mines") add("Mines count","number",3,{min:1,max:24});
- if(current==="Tower") add("Tower difficulty","number",3,{min:1,max:5});
- if(current==="Limbo") add("Target multiplier","number",2,{min:1.01,max:1000});
- if(current==="Dice") add("Target number","number",50,{min:1,max:99});
- if(current==="Roulette") add("Pick number (0-36)","number",7,{min:0,max:36});
- if(current==="Keno") add("Number of picks","number",5,{min:1,max:10});
- if(current==="Plinko") add("Risk (1-3)","number",2,{min:1,max:3});
- if(current==="Wheel") add("Wheel choice","select-one","Red",["Red","Black","Green"]);
- if(current==="Coinflip") add("Side","select-one","Heads",["Heads","Tails"]);
- if(current==="Hi-Lo") add("Guess","select-one","Higher",["Higher","Lower"]);
- if(current==="Cross the Road") add("Steps","number",3,{min:1,max:10});
- if(current==="Pump") add("Cashout target","number",2,{min:1.01,max:20});
- if(current==="Reme") add("Target multiplier","number",2,{min:1.01,max:100});
- if(current==="Blackjack") add("Action","select-one","Hit",["Hit","Stand"]);
-}
-
-function option(label,defaultValue){
- const el=document.getElementById("option_"+label.replace(/\W/g,""));
- return el?el.value:defaultValue;
-}
-
-function updateBalance(){
- document.getElementById("balance").textContent=balance.toFixed(2);
-}
-
-function resetGame(){
- document.getElementById("result").textContent="Ready to play!";
-}
-
-async function play(){
- const bet=Number(document.getElementById("bet").value);
- if(!Number.isFinite(bet)||bet<1||bet>balance){
-  alert("Invalid bet or insufficient balance.");
+ if(!Number.isFinite(bet)||bet<=0||bet>balance){
+  $("message").textContent="Invalid bet or insufficient balance!";
   return;
  }
 
- const playButton=document.getElementById("play");
- playButton.disabled=true;
-
- try{
-  const client=document.getElementById("clientSeed").value||"player";
-  const roundNonce=nonce++;
-  const message=client+":"+roundNonce;
-  const hash=await hmac(serverSeed,message);
-  const r=randomSeedValue(hash);
-
-  let win=false;
-  let multiplier=0;
-  let details="";
-
-  switch(current){
-   case "Mines":{
-    const mines=Number(option("Mines count",3));
-    const safe=(25-mines)/25;
-    win=r<Math.pow(safe,2);
-    multiplier=win?1/(safe*safe)*0.95:0;
-    details="Mine field: "+mines+" mines";
-    break;
-   }
-   case "Limbo":{
-    const target=Number(option("Target multiplier",2));
-    const roll=Math.max(1,Math.floor(0.99/(1-r)*100)/100);
-    win=roll>=target;
-    multiplier=win?target:0;
-    details="Rolled multiplier: "+roll.toFixed(2)+"x";
-    break;
-   }
-   case "Tower":{
-    const difficulty=Number(option("Tower difficulty",3));
-    const chance=1/difficulty;
-    win=r<Math.pow(chance,3);
-    multiplier=win?Math.pow(difficulty,3)*0.95:0;
-    details="Difficulty: "+difficulty;
-    break;
-   }
-   case "Wheel":{
-    const roll=Math.floor(r*37);
-    const choice=option("Wheel choice","Red");
-    const color=roll===0?"Green":roll%2===0?"Black":"Red";
-    win=color===choice;
-    multiplier=win?(choice==="Green"?35:1.9):0;
-    details="Wheel landed on "+color+" ("+roll+")";
-    break;
-   }
-   case "Plinko":{
-    const risk=Number(option("Risk (1-3)",2));
-    const slot=Math.floor(r*9);
-    multiplier=[0.2,0.5,0.8,1,1.5,2,3,5,10][slot];
-    multiplier*=risk===1?0.7:risk===3?1.3:1;
-    win=multiplier>0;
-    details="Plinko slot: "+slot;
-    break;
-   }
-   case "Keno":{
-    const picks=Number(option("Number of picks",5));
-    const hits=Math.floor(r*(picks+1));
-    win=hits>=Math.ceil(picks*0.6);
-    multiplier=win?1+hits:0;
-    details="Simulated hits: "+hits;
-    break;
-   }
-   case "Blackjack":{
-    const action=option("Action","Hit");
-    const player= Math.floor(r*11)+11;
-    const dealer= Math.floor(((r*7)%1)*11)+16;
-    win=action==="Stand"?player>=dealer:player<=21&&player>dealer;
-    multiplier=win?1.9:0;
-    details="Player: "+player+" | Dealer: "+dealer+" | "+action;
-    break;
-   }
-   case "Roulette":{
-    const pick=Number(option("Pick number (0-36)",7));
-    const roll=Math.floor(r*37);
-    win=pick===roll;
-    multiplier=win?35:0;
-    details="Result: "+roll;
-    break;
-   }
-   case "Dice":{
-    const target=Number(option("Target number",50));
-    const roll=Math.floor(r*100)+1;
-    win=roll>=target;
-    multiplier=win?99/(101-target):0;
-    details="Dice roll: "+roll;
-    break;
-   }
-   case "Reme":{
-    const target=Number(option("Target multiplier",2));
-    const roll=1+Math.floor(r*500)/100;
-    win=roll>=target;
-    multiplier=win?target:0;
-    details="Reme multiplier: "+roll.toFixed(2)+"x";
-    break;
-   }
-   case "Coinflip":{
-    const side=option("Side","Heads");
-    const result=r<0.5?"Heads":"Tails";
-    win=side===result;
-    multiplier=win?1.95:0;
-    details="Coin landed: "+result;
-    break;
-   }
-   case "Hi-Lo":{
-    const guess=option("Guess","Higher");
-    const roll=Math.floor(r*100)+1;
-    win=guess==="Higher"?roll>50:roll<=50;
-    multiplier=win?1.9:0;
-    details="Card value: "+roll;
-    break;
-   }
-   case "Cross the Road":{
-    const steps=Number(option("Steps",3));
-    const success=Math.pow(0.7,steps);
-    win=r<success;
-    multiplier=win?Math.pow(1.35,steps):0;
-    details="Road crossings: "+steps;
-    break;
-   }
-   case "Pump":{
-    const target=Number(option("Cashout target",2));
-    const crash=1/(1-r);
-    win=crash>=target;
-    multiplier=win?target:0;
-    details="Crash point: "+Math.min(crash,100).toFixed(2)+"x";
-    break;
-   }
-  }
-
-  const payout=win?bet*multiplier:0;
-  balance=balance-bet+payout;
-  updateBalance();
-
-  const result=document.getElementById("result");
-  result.textContent=(win?"WIN! +":"LOSS -")+
-   (win?(payout-bet).toFixed(2):bet.toFixed(2))+
-   " credits | "+details;
-
-  lastRound={serverSeed,clientSeed:client,nonce:roundNonce,
-   hash,game:current,bet,win,multiplier,details};
-
-  history.unshift(current+" | "+(win?"WIN":"LOSS")+" | "+details);
-  document.getElementById("history").innerHTML=
-   history.slice(0,30).map(x=>"<p>"+x.replace(/</g,"&lt;")+"</p>").join("");
-
-  document.getElementById("nonce").textContent=nonce;
-
- }catch(e){
-  document.getElementById("result").textContent="Error: "+e.message;
- }finally{
-  playButton.disabled=false;
+ balance-=bet;
+ selected=0;
+ multiplier=1;
+ mines=[];
+ while(mines.length<mineCount){
+  let n=randomInt(25);
+  if(!mines.includes(n))mines.push(n);
  }
+
+ active=true;
+ ended=false;
+ makeGrid();
+ $("start").disabled=true;
+ $("cash").disabled=true;
+ $("message").textContent="Find the safe tiles!";
+ update();
 }
 
-async function verify(){
- const box=document.getElementById("verification");
- if(!lastRound){
-  box.textContent="No round to verify.";
+function pick(i){
+ if(!active)return;
+ const tile=$("tile"+i);
+ if(tile.disabled)return;
+
+ tile.disabled=true;
+
+ if(mines.includes(i)){
+  tile.className="tile mine";
+  tile.textContent="💣";
+  active=false;
+  ended=true;
+  reveal();
+  $("message").textContent="BOOM! You hit a mine. Try again!";
+  finish();
   return;
  }
 
- const round=lastRound;
- const commitment=await sha(round.serverSeed);
- const recalculated=await hmac(
-  round.serverSeed,round.clientSeed+":"+round.nonce
- );
- const valid=commitment===serverHash && recalculated===round.hash;
+ tile.className="tile safe";
+ tile.textContent="💎";
+ selected++;
 
- box.innerHTML=`
- <p>${valid?"Verification successful":"Verification failed"}</p>
- <small>Server seed: ${round.serverSeed}</small><br>
- <small>Commitment: ${commitment}</small><br>
- <small>Round hash: ${recalculated}</small>`;
+ let probability=1;
+ for(let j=0;j<selected;j++){
+  probability*=(25-mineCount-j)/(25-j);
+ }
+ multiplier=0.99/probability;
+
+ $("cash").disabled=false;
+ $("message").textContent="SAFE! Keep going or cash out.";
+ update();
 }
 
-async function rotateSeed(){
- serverSeed=randomSeed();
- serverHash=await sha(serverSeed);
- document.getElementById("serverHash").textContent=serverHash;
- nonce=0;
- lastRound=null;
- document.getElementById("nonce").textContent=nonce;
- document.getElementById("verification").textContent="New seed created.";
+function reveal(){
+ for(let i=0;i<25;i++){
+  if(mines.includes(i)){
+   const tile=$("tile"+i);
+   tile.className="tile mine";
+   tile.textContent="💣";
+   tile.disabled=true;
+  }
+ }
 }
 
-init();
+function cashout(){
+ if(!active||selected===0)return;
+ const payout=bet*multiplier;
+ balance+=payout;
+ active=false;
+ ended=true;
+ reveal();
+ $("message").textContent="CASHED OUT! Won "+payout.toFixed(2)+" credits!";
+ finish();
+}
+
+function finish(){
+ $("start").disabled=false;
+ $("cash").disabled=true;
+ update();
+}
+
+makeGrid();
+update();
 </script>
 </body>
 </html>
